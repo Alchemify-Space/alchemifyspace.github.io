@@ -33,7 +33,7 @@ Next.js 16 App Router + React 19 + Tailwind 4, **statically exported** to `dist/
 - Internal links carry trailing slashes (`/services/`, not `/services`) to match `trailingSlash: true`.
 - `next/image` optimization is off, so `<Image>` is effectively a plain img with layout sizing.
 
-**`dist/` is committed to git** (~300 files). Any build rewrites it and produces a large diff — expect that, and don't treat it as accidental noise or "clean it up" unprepared.
+**`dist/` is gitignored on `main`.** The built site lives only on the `gh-pages` branch, which `npm run deploy` overwrites. Committing source to `main` does not publish anything: run `npm run deploy` to put changes live.
 
 ### Routing and layouts
 
