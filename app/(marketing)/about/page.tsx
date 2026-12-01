@@ -12,11 +12,8 @@ export const metadata = pageMetadata({
 
 const facts = [
   { label: "Legal name", value: site.legalName },
-  { label: "SECP CUIN", value: site.secpCuin },
-  { label: "NTN", value: site.ntn },
-  { label: "D-U-N-S", value: site.duns },
   { label: "Google Play", value: "Verified organisation developer: Alchemify Space" },
-  { label: "Registered office", value: `${site.address[0]}, ${site.address[1]}` },
+  { label: "Based in", value: "Lahore, Pakistan" },
 ];
 
 const principles = [
@@ -34,21 +31,21 @@ export default function AboutPage() {
           <div className="flex-[1_1_520px] min-w-0">
             <Eyebrow onDark>About Alchemify Space</Eyebrow>
             <h1 className="mb-6 font-heading text-4xl md:text-[52px] leading-[1.05] font-bold">
-              A small studio that ships Flutter apps with AI built in.
+              A software development company that ships.
             </h1>
             <p className="max-w-[580px] text-lg leading-relaxed text-slate-200">
-              We work for agencies that need a reliable mobile developer, for businesses adding AI to
-              their apps, and on our own booking products.
+              We build web, mobile, backend, ecommerce, AI and cloud products for businesses and
+              agencies worldwide, and run our own ready-to-launch software.
             </p>
           </div>
-          <div className="relative flex-[0_1_380px] aspect-square overflow-hidden rounded-[20px]">
+          <div className="relative flex-[0_1_420px] min-w-0">
             <Image
-              src={site.founder.studioPhoto}
-              alt="Javeed Ishaq, founder of Alchemify Space, at his studio desk"
-              fill
+              src="/images/inner/web-developer.svg"
+              alt="Illustration of a software developer at work"
+              width={960}
+              height={758}
               priority
-              sizes="(max-width: 768px) 100vw, 380px"
-              className="object-cover"
+              className="w-full h-auto"
             />
           </div>
         </Container>

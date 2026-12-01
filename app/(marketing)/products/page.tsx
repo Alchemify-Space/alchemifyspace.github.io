@@ -1,13 +1,21 @@
-import Link from "next/link";
 import { pageMetadata } from "@/app/lib/seo";
 import { site } from "@/app/lib/site";
 import { ServicesScreen, StaffScreen, TimeScreen } from "@/app/components/GlamioScreens";
-import { Badge, ButtonLink, Card, Container, Eyebrow, SectionTitle } from "@/app/components/marketing";
+import { ProductGrid } from "@/app/components/ProductGrid";
+import {
+  ButtonLink,
+  Card,
+  Container,
+  CtaBand,
+  Eyebrow,
+  PageHero,
+  SectionTitle,
+} from "@/app/components/marketing";
 
 export const metadata = pageMetadata({
-  title: "Glamio: Flutter Salon and Barber Booking App",
+  title: "Products: Ready-to-Launch Software",
   description:
-    "Flutter + Supabase salon and barber booking app with customer app, staff app and owner web admin. No PHP server. Buy the source or have us brand it.",
+    "Browse ready-to-launch software from Alchemify Space: Glamio booking app, WarrantIQ, StampWallet and more. Buy the source or have us brand and launch it.",
   path: "/products/",
 });
 
@@ -59,42 +67,26 @@ const reasons = [
 export default function ProductsPage() {
   return (
     <>
-      <section className="border-b border-slate-200 bg-brand-mist">
-        <Container className="pt-20 pb-16">
-          <Eyebrow>Products</Eyebrow>
-          <h1 className="mb-4 max-w-[760px] font-heading text-4xl md:text-[52px] leading-[1.05] font-bold text-brand-indigo">
-            Ready-made apps you can launch in weeks.
-          </h1>
-          <p className="mb-12 max-w-[640px] text-lg md:text-[19px] leading-relaxed text-slate-600">
-            Full source code for booking apps on one tested engine. Buy the code, or have us brand and
-            launch it for you.
+      <PageHero eyebrow="Products" title="Ready-to-launch software.">
+        <p className="mb-9 max-w-[640px] text-lg md:text-[19px] leading-relaxed text-slate-200">
+          Full source code for tested products on one engine. Buy the code as-is, or have us brand and
+          launch it for you.
+        </p>
+        <div className="flex flex-wrap gap-4">
+          <ButtonLink href="#catalogue">Browse products</ButtonLink>
+          <ButtonLink href="/contact/" variant="outline-light">
+            Need it customised?
+          </ButtonLink>
+        </div>
+      </PageHero>
+
+      <section id="catalogue" className="scroll-mt-20">
+        <Container className="py-20 md:py-24">
+          <SectionTitle className="mb-3">Product catalogue</SectionTitle>
+          <p className="mb-10 max-w-[640px] text-lg text-slate-600">
+            Filter by category. Live products are ready to buy now; planned ones open for pre-order.
           </p>
-          <div className="grid gap-6 md:grid-cols-3">
-            <a
-              href="/products/glamio/"
-              className="flex flex-col gap-2.5 rounded-2xl border-2 border-brand-gold bg-white p-7 transition-shadow hover:shadow-md"
-            >
-              <Badge>On CodeCanyon</Badge>
-              <span className="font-heading text-2xl font-bold text-brand-indigo">Glamio</span>
-              <span className="leading-relaxed text-slate-600">
-                Salon and barber booking: customer app, staff app, owner admin.
-              </span>
-              <span className="mt-2 font-semibold text-brand-purple">View details →</span>
-            </a>
-            {[
-              { name: "Clinic booking", text: "Appointments for clinics and doctors, on the same engine." },
-              { name: "Gym and studio", text: "Classes, trainers and member bookings." },
-            ].map((p) => (
-              <div key={p.name} className="flex flex-col gap-2.5 rounded-2xl border border-slate-200 bg-white p-7">
-                <Badge tone="muted">Planned</Badge>
-                <span className="font-heading text-2xl font-bold text-brand-indigo">{p.name}</span>
-                <span className="leading-relaxed text-slate-600">{p.text}</span>
-                <Link href="/contact/" className="mt-2 font-semibold text-brand-purple hover:text-brand-purple-dark">
-                  Get notified →
-                </Link>
-              </div>
-            ))}
-          </div>
+          <ProductGrid />
         </Container>
       </section>
 
@@ -222,6 +214,12 @@ export default function ProductsPage() {
           </div>
         </Container>
       </section>
+
+      <CtaBand
+        title="Want a product branded and launched for you?"
+        buttonLabel="Get a quote"
+        href="/contact/"
+      />
     </>
   );
 }

@@ -4,9 +4,8 @@ import { useState } from "react";
 import { Check } from "lucide-react";
 import { site } from "@/app/lib/site";
 
-// With NEXT_PUBLIC_WEB3FORMS_KEY set (free key from web3forms.com, delivered to the
-// alchemifyspace@gmail.com inbox), messages are sent directly. Without it the form opens
-// the visitor's email app with the message filled in, so no enquiry is ever lost.
+// Web3Forms applies server-side spam checks. Without its key, the form opens the
+// visitor's email app instead.
 const WEB3FORMS_KEY = process.env.NEXT_PUBLIC_WEB3FORMS_KEY;
 
 const needs = [
@@ -62,6 +61,7 @@ export function ContactForm() {
           need,
           budget,
           message,
+          ...(data.has("botcheck") ? { botcheck: data.get("botcheck") } : {}),
         }),
       });
       const json = await res.json();
@@ -100,6 +100,7 @@ export function ContactForm() {
 
   return (
     <form onSubmit={handleSubmit} className="flex flex-col gap-5">
+      <input type="checkbox" name="botcheck" className="hidden" tabIndex={-1} autoComplete="off" aria-hidden="true" />
       <div className="grid gap-5 sm:grid-cols-2">
         <label className="flex flex-col gap-2 text-sm font-semibold text-brand-indigo">
           Your name

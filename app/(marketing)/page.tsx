@@ -11,14 +11,15 @@ import {
   SectionTitle,
 } from "@/app/components/marketing";
 import { site } from "@/app/lib/site";
+import { industries, services } from "@/app/lib/services";
 import { JsonLd } from "@/app/components/JsonLd";
 import { OwnerScreen, StaffScreen } from "@/app/components/GlamioScreens";
 
 export const metadata = pageMetadata({
-  title: "Alchemify Space | Flutter + AI App Studio for Agencies",
+  title: "Alchemify Space | Full-Stack Software Development Company",
   absoluteTitle: true,
   description:
-    "White-label Flutter development for agencies, AI features for existing apps, and ready-made booking apps. A registered software company in Pakistan.",
+    "Software development company building web, mobile, backend, ecommerce, AI and cloud products. Flutter, Next.js, Supabase and AI. Fixed scope, worldwide delivery.",
   path: "/",
 });
 
@@ -27,56 +28,35 @@ const shippedApps: { name: string; summary: string; href: string; linkLabel: str
 const testimonials: { quote: string; name: string; role: string }[] = [];
 
 const trustFacts = [
-  `SECP-registered company · CUIN ${site.secpCuin}`,
-  `D-U-N-S ${site.duns}`,
+  "Registered software company",
   "Verified Google Play developer",
   "NDA and white-label friendly",
+  "Fixed scope and written quotes",
   "4+ hours overlap with UK and EU",
 ];
 
-const offers = [
+const featuredProducts = [
   {
-    eyebrow: "For agencies",
-    title: "Your Flutter team, under your brand",
-    points: [
-      "New apps and feature work on existing ones",
-      "NDA, your repo, your client stays yours",
-      "Start with a small paid trial task",
-    ],
-    href: "/agencies/",
-    link: "How white-label works",
-  },
-  {
-    eyebrow: "AI for your app",
-    title: "Add AI to the app you already have",
-    points: [
-      "Support assistant trained on your own content",
-      "Natural-language search and booking",
-      "Fixed-scope packages, fixed prices",
-    ],
-    href: "/ai-features/",
-    link: "See the AI packages",
-  },
-  {
-    eyebrow: "Ready-made apps",
-    title: "Launch a booking app in weeks",
-    points: [
-      "Full source: Flutter app and web admin",
-      "Runs on Supabase, no PHP server",
-      "Buy as-is or have us brand it for you",
-    ],
+    name: "Glamio",
+    category: "Booking platform",
+    text: "Salon and barber booking: customer app, staff app and owner admin on Supabase.",
     href: "/products/",
-    link: "Browse products",
+    badge: "On CodeCanyon",
   },
-];
-
-const glamioFeatures = [
-  "Live free-time booking, no double bookings",
-  "Staff schedules that update live",
-  "Walk-in and phone bookings",
-  "Push reminders 24 h and 1 h before",
-  "Owner dashboard and calendar",
-  "Set up in minutes on Supabase",
+  {
+    name: "WarrantIQ",
+    category: "Mobile app",
+    text: "Warranty and receipt tracker with AI scanning and expiry reminders.",
+    href: "/apps/warrantiq/",
+    badge: "Live",
+  },
+  {
+    name: "StampWallet",
+    category: "Mobile app",
+    text: "Loyalty stamp-card tracker with rewards and expiry, no account needed.",
+    href: "/apps/stampwallet/",
+    badge: "Live",
+  },
 ];
 
 const steps = [
@@ -88,15 +68,21 @@ const steps = [
 
 const stack = [
   "Flutter and Dart",
-  "Supabase",
-  "Firebase",
-  "Next.js admin panels",
+  "React Native",
+  "Next.js and React",
+  "Node.js and Laravel",
+  "Supabase and Firebase",
+  "Postgres",
   "Claude and OpenAI APIs",
-  "On-device ML",
+  "AWS and Docker",
   "App Store and Google Play release",
 ];
 
 const faqs = [
+  {
+    q: "What kind of software do you build?",
+    a: "Web apps, mobile apps, backends and APIs, ecommerce, AI features, cloud/DevOps and custom CRM or ERP platforms. One team covers the whole build.",
+  },
   {
     q: "Will our client know you exist?",
     a: "Only if you want them to. We sign your NDA, work under your brand and never contact your client directly.",
@@ -111,42 +97,6 @@ const faqs = [
     a: "Pakistan (UTC+5). We keep at least 4 hours of overlap with your working day.",
   },
 ];
-
-function PhoneMockup() {
-  return (
-    <div className="hidden sm:flex flex-[0_1_320px] justify-center" aria-hidden="true">
-      <div className="w-[300px] rounded-[44px] bg-brand-ink p-3">
-        <div className="flex flex-col gap-3.5 rounded-[34px] bg-white px-5 py-7 text-slate-900">
-          <p className="text-xs text-slate-600">Book at</p>
-          <p className="-mt-2.5 font-heading text-[22px] font-bold text-brand-indigo">Studio Nine</p>
-          <div className="flex flex-col gap-2 text-sm">
-            <div className="flex justify-between rounded-xl border-[1.5px] border-brand-gold bg-brand-tint p-3">
-              <span className="font-semibold">Skin fade</span>
-              <span className="text-slate-600">45 min</span>
-            </div>
-            <div className="flex justify-between rounded-xl border border-slate-200 p-3">
-              <span className="font-semibold">Beard trim</span>
-              <span className="text-slate-600">20 min</span>
-            </div>
-          </div>
-          <p className="mt-1.5 text-[13px] font-semibold">Saturday, 14 Nov</p>
-          <div className="grid grid-cols-3 gap-2 text-center text-[13px]">
-            <span className="rounded-lg border border-slate-200 py-2">10:00</span>
-            <span className="rounded-lg bg-brand-indigo py-2 text-white">14:30</span>
-            <span className="rounded-lg border border-slate-200 py-2">16:00</span>
-          </div>
-          <div className="mt-1.5 rounded-xl bg-brand-mist p-3 text-[13px] leading-normal">
-            <p className="mb-1 font-semibold text-brand-indigo">AI assistant</p>
-            <p className="text-slate-700">&ldquo;Ali is free at 14:30 for a skin fade. Book it?&rdquo;</p>
-          </div>
-          <div className="mt-2 rounded-xl bg-brand-gold p-3.5 text-center text-[15px] font-semibold text-brand-indigo">
-            Confirm booking
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
 
 export default function HomePage() {
   return (
@@ -165,16 +115,16 @@ export default function HomePage() {
           <div className="flex-[1_1_520px] min-w-0">
             <Eyebrow onDark>{site.tagline}</Eyebrow>
             <h1 className="font-heading text-4xl md:text-[56px] leading-[1.05] font-bold mb-6">
-              Flutter apps with AI built in, delivered for agencies and growing businesses.
+              A software development company that ships.
             </h1>
-            <p className="mb-9 max-w-[560px] text-lg md:text-[19px] leading-relaxed text-slate-200">
-              White-label mobile development, AI features for apps you already run, and ready-made
-              booking apps you can launch in weeks.
+            <p className="mb-9 max-w-[580px] text-lg md:text-[19px] leading-relaxed text-slate-200">
+              Web, mobile, backend, ecommerce, AI and cloud. We design, build and launch digital
+              products for businesses and agencies worldwide, with a fixed scope and a written quote.
             </p>
             <div className="flex flex-wrap gap-4">
-              <ButtonLink href={site.bookingUrl}>Book a 20-minute call</ButtonLink>
-              <ButtonLink href="/products/" variant="outline-light">
-                Explore Glamio
+              <ButtonLink href="/contact/">Get a quote</ButtonLink>
+              <ButtonLink href="/work/" variant="outline-light">
+                See our work
               </ButtonLink>
             </div>
           </div>
@@ -191,30 +141,71 @@ export default function HomePage() {
         </Container>
       </section>
 
-      {/* Three ways */}
-      <section>
+      {/* Services */}
+      <section id="services">
         <Container className="py-20 md:py-24">
-          <SectionTitle className="mb-3">Three ways to work with us</SectionTitle>
-          <p className="mb-12 max-w-[640px] text-lg text-slate-600">
-            Pick the one that matches where you are. Each starts with a short call and a fixed quote.
+          <SectionTitle className="mb-3">What we do</SectionTitle>
+          <p className="mb-12 max-w-[660px] text-lg text-slate-600">
+            End-to-end engineering, one accountable team. Pick a single service or hand us the whole
+            product.
           </p>
-          <div className="grid gap-6 md:grid-cols-3">
-            {offers.map((o) => (
-              <Card key={o.href}>
-                <p className="text-[13px] font-semibold uppercase tracking-[0.06em] text-brand-purple">
-                  {o.eyebrow}
-                </p>
-                <h3 className="font-heading text-2xl font-bold text-brand-indigo">{o.title}</h3>
-                <ul className="list-disc pl-5 leading-loose text-slate-700">
-                  {o.points.map((p) => (
-                    <li key={p}>{p}</li>
-                  ))}
-                </ul>
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {services.map((s) => {
+              const Icon = s.icon;
+              return (
                 <Link
-                  href={o.href}
+                  key={s.slug}
+                  href={`/services/${s.slug}/`}
+                  className="group flex flex-col gap-3.5 rounded-2xl border border-slate-200 bg-white p-6 transition-shadow hover:shadow-md"
+                >
+                  <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-brand-tint text-brand-purple">
+                    <Icon className="h-5 w-5" aria-hidden="true" />
+                  </span>
+                  <h3 className="font-heading text-lg font-bold text-brand-indigo">{s.name}</h3>
+                  <p className="text-[15px] leading-relaxed text-slate-600">{s.short}</p>
+                  <span className="mt-auto inline-flex items-center gap-1.5 text-sm font-semibold text-brand-purple group-hover:text-brand-purple-dark">
+                    Explore <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  </span>
+                </Link>
+              );
+            })}
+          </div>
+        </Container>
+      </section>
+
+      {/* Featured products */}
+      <section className="bg-brand-mist">
+        <Container className="py-20 md:py-24">
+          <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <SectionTitle className="mb-3">Products we have shipped</SectionTitle>
+              <p className="max-w-[620px] text-lg text-slate-600">
+                Our own ready-to-launch software, built on the same engine we use for clients.
+              </p>
+            </div>
+            <Link
+              href="/work/"
+              className="inline-flex items-center gap-1.5 font-semibold text-brand-purple hover:text-brand-purple-dark"
+            >
+              All work <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </div>
+          <div className="grid gap-6 md:grid-cols-3">
+            {featuredProducts.map((p) => (
+              <Card key={p.name}>
+                <p className="text-[13px] font-semibold uppercase tracking-[0.06em] text-brand-purple">
+                  {p.category}
+                </p>
+                <span className="self-start rounded-full bg-brand-tint px-2.5 py-1 text-xs font-semibold text-brand-purple-dark">
+                  {p.badge}
+                </span>
+                <h3 className="font-heading text-2xl font-bold text-brand-indigo">{p.name}</h3>
+                <p className="leading-relaxed text-slate-600">{p.text}</p>
+                <Link
+                  href={p.href}
                   className="mt-auto inline-flex items-center gap-1.5 font-semibold text-brand-purple hover:text-brand-purple-dark"
                 >
-                  {o.link} <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  View <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
               </Card>
             ))}
@@ -222,18 +213,45 @@ export default function HomePage() {
         </Container>
       </section>
 
-      {/* Glamio */}
-      <section id="work" className="bg-brand-mist">
+      {/* Industries */}
+      <section>
+        <Container className="py-20 md:py-24">
+          <SectionTitle className="mb-3">Industries we serve</SectionTitle>
+          <p className="mb-10 max-w-[640px] text-lg text-slate-600">
+            Domain knowledge that shortens the learning curve on your project.
+          </p>
+          <div className="flex flex-wrap gap-2.5">
+            {industries.map((i) => (
+              <span
+                key={i}
+                className="rounded-full border border-slate-300 px-4 py-2 text-[15px] text-slate-700"
+              >
+                {i}
+              </span>
+            ))}
+          </div>
+        </Container>
+      </section>
+
+      {/* Glamio spotlight */}
+      <section className="bg-brand-mist">
         <Container className="py-20 md:py-24 flex flex-wrap items-center gap-14">
           <div className="flex-[1_1_480px] min-w-0">
-            <Eyebrow>Our product · launching January 2027</Eyebrow>
+            <Eyebrow>Featured product</Eyebrow>
             <SectionTitle className="mb-4">Glamio: salon and barber booking</SectionTitle>
             <p className="mb-6 text-lg leading-relaxed text-slate-600">
               A complete booking system we built and run ourselves: customer app, staff app and owner
               admin. It is the same engine we use for client projects.
             </p>
             <ul className="mb-8 grid gap-x-6 gap-y-3 text-slate-700 sm:grid-cols-2">
-              {glamioFeatures.map((f) => (
+              {[
+                "Live free-time booking, no double bookings",
+                "Staff schedules that update live",
+                "Walk-in and phone bookings",
+                "Push reminders 24 h and 1 h before",
+                "Owner dashboard and calendar",
+                "Set up in minutes on Supabase",
+              ].map((f) => (
                 <li key={f} className="flex gap-2">
                   <Check className="mt-0.5 h-5 w-5 flex-none text-brand-purple" aria-hidden="true" />
                   {f}
@@ -295,9 +313,9 @@ export default function HomePage() {
       <section className="bg-brand-indigo text-white">
         <Container className="py-16 md:py-[72px] flex flex-wrap items-center justify-between gap-8">
           <div className="flex-[1_1_480px] min-w-0">
-            <h2 className="mb-3 font-heading text-3xl font-bold">The stack we specialise in</h2>
+            <h2 className="mb-3 font-heading text-3xl font-bold">The stack we build with</h2>
             <p className="leading-relaxed text-slate-200">
-              We go deep on a few tools instead of claiming all of them.
+              Modern tools, proven in production across our own products and client work.
             </p>
           </div>
           <div className="flex-[1_1_480px] flex flex-wrap gap-2.5">
@@ -313,21 +331,22 @@ export default function HomePage() {
       {/* About */}
       <section id="about">
         <Container className="py-20 md:py-24 flex flex-wrap items-center gap-14">
-          <div className="relative flex-[0_1_380px] aspect-square overflow-hidden rounded-[20px]">
+          <div className="relative flex-[0_1_380px] min-w-0">
             <Image
-              src={site.founder.studioPhoto}
-              alt="Javeed Ishaq, founder of Alchemify Space, at his studio desk"
-              fill
-              sizes="(max-width: 768px) 100vw, 380px"
-              className="object-cover"
+              src="/images/inner/web-developer.svg"
+              alt="Illustration of a software developer at work"
+              width={960}
+              height={758}
+              priority
+              className="w-full h-auto"
             />
           </div>
           <div className="flex-[1_1_480px] min-w-0">
             <Eyebrow>Who you work with</Eyebrow>
             <SectionTitle className="mb-4">Javeed Ishaq, founder and lead developer</SectionTitle>
             <p className="mb-4 text-lg leading-relaxed text-slate-700">
-              Javeed builds Flutter apps, Supabase backends and AI features, and shares how on the
-              Alchemify Space YouTube channel.
+              Javeed builds Flutter apps, Next.js web platforms, Supabase backends and AI features, and
+              shares how on the Alchemify Space YouTube channel.
             </p>
             <p className="mb-6 text-lg leading-relaxed text-slate-700">
               You talk to the person who writes the code. No account managers, no hand-offs.
@@ -367,7 +386,7 @@ export default function HomePage() {
       {/* FAQ */}
       <section className={testimonials.length > 0 ? "" : "bg-brand-mist"}>
         <Container className="max-w-[880px] py-20 md:py-24">
-          <SectionTitle className="mb-8">Questions agencies ask</SectionTitle>
+          <SectionTitle className="mb-8">Common questions</SectionTitle>
           <div>
             {faqs.map((f, i) => (
               <details
@@ -386,7 +405,43 @@ export default function HomePage() {
         </Container>
       </section>
 
-      <CtaBand title="Have a project or an overflow problem? Let's talk." buttonLabel="Book a 20-minute call" />
+      <CtaBand title="Have a project in mind? Let's scope it." buttonLabel="Get a quote" href="/contact/" />
     </>
+  );
+}
+
+function PhoneMockup() {
+  return (
+    <div className="hidden sm:flex flex-[0_1_320px] justify-center" aria-hidden="true">
+      <div className="w-[300px] rounded-[44px] bg-brand-ink p-3">
+        <div className="flex flex-col gap-3.5 rounded-[34px] bg-white px-5 py-7 text-slate-900">
+          <p className="text-xs text-slate-600">Book at</p>
+          <p className="-mt-2.5 font-heading text-[22px] font-bold text-brand-indigo">Studio Nine</p>
+          <div className="flex flex-col gap-2 text-sm">
+            <div className="flex justify-between rounded-xl border-[1.5px] border-brand-gold bg-brand-tint p-3">
+              <span className="font-semibold">Skin fade</span>
+              <span className="text-slate-600">45 min</span>
+            </div>
+            <div className="flex justify-between rounded-xl border border-slate-200 p-3">
+              <span className="font-semibold">Beard trim</span>
+              <span className="text-slate-600">20 min</span>
+            </div>
+          </div>
+          <p className="mt-1.5 text-[13px] font-semibold">Saturday, 14 Nov</p>
+          <div className="grid grid-cols-3 gap-2 text-center text-[13px]">
+            <span className="rounded-lg border border-slate-200 py-2">10:00</span>
+            <span className="rounded-lg bg-brand-indigo py-2 text-white">14:30</span>
+            <span className="rounded-lg border border-slate-200 py-2">16:00</span>
+          </div>
+          <div className="mt-1.5 rounded-xl bg-brand-mist p-3 text-[13px] leading-normal">
+            <p className="mb-1 font-semibold text-brand-indigo">AI assistant</p>
+            <p className="text-slate-700">&ldquo;Ali is free at 14:30 for a skin fade. Book it?&rdquo;</p>
+          </div>
+          <div className="mt-2 rounded-xl bg-brand-gold p-3.5 text-center text-[15px] font-semibold text-brand-indigo">
+            Confirm booking
+          </div>
+        </div>
+      </div>
+    </div>
   );
 }

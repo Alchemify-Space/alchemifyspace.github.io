@@ -40,7 +40,7 @@ Next.js 16 App Router + React 19 + Tailwind 4, **statically exported** to `dist/
 - [app/layout.tsx](app/layout.tsx) — root layout: fonts (Space Grotesk → `--font-heading`, Inter → `--font-body`) and the site-wide `Metadata` object (title template, OG, Twitter, robots). Per-page metadata extends this.
 - [app/(marketing)/layout.tsx](app/(marketing)/layout.tsx) — the `(marketing)` route group adds `Header`/`Footer` chrome. The header is `sticky`, so `<main>` needs no top padding. All public pages live in this group. Old `/services/` and `/portfolio/` are client-side redirects (`app/components/Redirect.tsx`) to `/agencies/` and `/products/`.
 - Company facts and contact details live in [app/lib/site.ts](app/lib/site.ts); per-page metadata comes from `pageMetadata()` in [app/lib/seo.ts](app/lib/seo.ts) (canonical, og:url, default share card `public/images/og-image.png`). Structured data via `app/components/JsonLd.tsx`.
-- Contact form ([app/components/ContactForm.tsx](app/components/ContactForm.tsx)) posts to Web3Forms when `NEXT_PUBLIC_WEB3FORMS_KEY` is set, else falls back to a prefilled `mailto:`. `NEXT_PUBLIC_BOOKING_URL` sets the "Book a call" target.
+- Contact form ([app/components/ContactForm.tsx](app/components/ContactForm.tsx)) posts to Web3Forms when `NEXT_PUBLIC_WEB3FORMS_KEY` is set and includes its optional `botcheck` honeypot; Web3Forms' server-side spam checks run without CAPTCHA dashboard configuration. The honeypot only catches basic bots and Web3Forms marks it as deprecated, so it is not equivalent to Google reCAPTCHA. Without a Web3Forms key, the form falls back to a prefilled `mailto:`. `NEXT_PUBLIC_BOOKING_URL` sets the "Book a call" target.
 
 ### Content / blog pipeline
 

@@ -4,7 +4,7 @@ export const site = {
   name: "Alchemify Space",
   legalName: "ALCHEMIFYSPACE (SMC-PRIVATE) LIMITED",
   url: "https://www.alchemifyspace.com",
-  tagline: "Mobile apps. Full-stack AI. Built to ship.",
+  tagline: "Full-stack software development, built to ship.",
   // All three are Cloudflare Email Routing aliases that land in alchemifyspace@gmail.com.
   email: "hello@alchemifyspace.com", // public address: site, signature, LinkedIn, Clutch
   supportEmail: "support@alchemifyspace.com", // Glamio / CodeCanyon buyers
@@ -32,9 +32,10 @@ export const site = {
 } as const;
 
 export const mainNav = [
-  { name: "For Agencies", href: "/agencies/" },
-  { name: "AI Features", href: "/ai-features/" },
+  { name: "Services", href: "/services/" },
   { name: "Products", href: "/products/" },
+  { name: "Work", href: "/work/" },
+  { name: "Hire Us", href: "/hire-us/" },
   { name: "About", href: "/about/" },
   { name: "Blog", href: "/blog/" },
 ] as const;

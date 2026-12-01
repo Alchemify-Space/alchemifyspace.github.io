@@ -1,4 +1,5 @@
 import { getAllPosts } from "@/app/lib/posts";
+import { services } from "@/app/lib/services";
 import { MetadataRoute } from "next";
 
 export const dynamic = "force-static";
@@ -7,6 +8,14 @@ const baseUrl = "https://www.alchemifyspace.com";
 
 const pages: { path: string; priority: number; changeFrequency: "weekly" | "monthly" }[] = [
   { path: "/", priority: 1, changeFrequency: "weekly" },
+  { path: "/services/", priority: 0.9, changeFrequency: "monthly" },
+  ...services.map((s) => ({
+    path: `/services/${s.slug}/`,
+    priority: 0.8,
+    changeFrequency: "monthly" as const,
+  })),
+  { path: "/work/", priority: 0.8, changeFrequency: "monthly" },
+  { path: "/hire-us/", priority: 0.8, changeFrequency: "monthly" },
   { path: "/agencies/", priority: 0.9, changeFrequency: "monthly" },
   { path: "/ai-features/", priority: 0.9, changeFrequency: "monthly" },
   { path: "/products/", priority: 0.9, changeFrequency: "weekly" },
