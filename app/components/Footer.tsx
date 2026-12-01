@@ -55,7 +55,7 @@ export function Footer() {
               A registered software company building web, mobile, backend, ecommerce, AI and cloud
               products for businesses and agencies worldwide.
             </p>
-            <p className="text-slate-400">Lahore, Pakistan</p>
+            <p className="text-slate-400">{site.location}</p>
           </div>
 
           <div className="flex flex-col gap-3">

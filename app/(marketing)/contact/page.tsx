@@ -70,13 +70,11 @@ export default function ContactPage() {
                 </a>
               </div>
               <div>
-                <p className="mb-1 text-[13px] font-semibold text-slate-600">Registered office</p>
+                <p className="mb-1 text-[13px] font-semibold text-slate-600">Company</p>
                 <p className="leading-relaxed text-slate-700">
                   {site.legalName}
                   <br />
-                  {site.address[0]}
-                  <br />
-                  {site.address[1]}
+                  {site.location}
                 </p>
               </div>
               <div>

@@ -14,7 +14,7 @@ export const metadata = pageMetadata({
 const facts = [
   { label: "Legal name", value: site.legalName },
   { label: "Google Play", value: "Verified organisation developer: Alchemify Space" },
-  { label: "Based in", value: "Lahore, Pakistan" },
+  { label: "Based in", value: site.location },
   { label: "SECP CUIN", value: site.secpCuin },
   { label: "NTN", value: site.ntn },
   { label: "D-U-N-S", value: site.duns },

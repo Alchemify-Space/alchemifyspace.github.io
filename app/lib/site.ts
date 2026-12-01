@@ -13,6 +13,8 @@ export const site = {
   phoneHref: "tel:+923101556061",
   whatsappHref: "https://wa.me/923101556061",
   youtube: "https://youtube.com/@AlchemifySpace",
+  // Public "based in" line: the real city of the registered office (full village address stays off the pages).
+  location: "Sahiwal, Pakistan",
   // Registered office exactly as on SECP / D&B records (Apple and Google match it).
   address: [
     "Chak No. 60-61 GD, Post Office Chak No. 66 GD",
