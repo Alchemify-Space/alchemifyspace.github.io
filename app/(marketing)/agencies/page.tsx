@@ -109,7 +109,7 @@ export default function AgenciesPage() {
           <SectionTitle className="mb-10">Work you can hand us</SectionTitle>
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {workTypes.map((w) => (
-              <div key={w.title} className="rounded-2xl border border-slate-200 p-7">
+              <div key={w.title} className="rounded-2xl border border-brand-sand p-7">
                 <h3 className="mb-2 text-xl font-semibold text-brand-indigo">{w.title}</h3>
                 <p className="leading-relaxed text-slate-600">{w.text}</p>
               </div>
@@ -128,7 +128,7 @@ export default function AgenciesPage() {
             {models.map((m) => (
               <Card key={m.title} highlight={m.highlight}>
                 <div className="flex items-center justify-between gap-2">
-                  <h3 className="font-heading text-2xl font-bold text-brand-indigo">{m.title}</h3>
+                  <h3 className="font-heading text-2xl font-semibold text-brand-indigo">{m.title}</h3>
                   {m.highlight && <Badge>Most chosen</Badge>}
                 </div>
                 <p className="text-3xl font-bold text-slate-900">
@@ -163,7 +163,7 @@ export default function AgenciesPage() {
           <SectionTitle className="mb-10">How we fit into your team</SectionTitle>
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {fit.map((f) => (
-              <div key={f.title} className="rounded-2xl border border-slate-200 bg-white p-6">
+              <div key={f.title} className="rounded-2xl border border-brand-sand bg-white p-6">
                 <p className="mb-2 font-semibold text-brand-indigo">{f.title}</p>
                 <p className="leading-relaxed text-slate-600">{f.text}</p>
               </div>

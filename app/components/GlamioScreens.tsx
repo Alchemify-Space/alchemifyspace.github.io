@@ -15,7 +15,7 @@ function Phone({ label, children, className = "" }: { label: string; children: R
 }
 
 function Title({ children }: { children: React.ReactNode }) {
-  return <p className="font-heading text-[13px] font-bold text-brand-indigo">{children}</p>;
+  return <p className="font-heading text-[13px] font-semibold text-brand-indigo">{children}</p>;
 }
 
 export function ServicesScreen({ className }: { className?: string }) {
@@ -127,7 +127,7 @@ export function OwnerScreen({ className }: { className?: string }) {
         {stats.map(([k, v]) => (
           <div key={k} className="rounded-lg bg-brand-mist p-1.5">
             <p className="text-slate-500">{k}</p>
-            <p className="font-heading text-[14px] font-bold text-brand-indigo">{v}</p>
+            <p className="font-heading text-[14px] font-semibold text-brand-indigo">{v}</p>
           </div>
         ))}
       </div>

@@ -78,14 +78,14 @@ function ChatExample() {
       <div className="self-end max-w-[80%] rounded-[16px_16px_4px_16px] bg-brand-indigo px-4 py-3 text-[15px] leading-normal text-white">
         Do you have a fade on Saturday afternoon?
       </div>
-      <div className="self-start max-w-[85%] rounded-[16px_16px_16px_4px] border border-slate-200 bg-brand-mist px-4 py-3 text-[15px] leading-normal">
+      <div className="self-start max-w-[85%] rounded-[16px_16px_16px_4px] border border-brand-sand bg-brand-mist px-4 py-3 text-[15px] leading-normal">
         Yes. Ali is free at 14:30 and 16:00 on Saturday. A skin fade takes 45 minutes. Shall I book 14:30?
       </div>
       <div className="flex flex-wrap gap-2" aria-hidden="true">
         <span className="rounded-full border-[1.5px] border-brand-gold px-3.5 py-2 text-sm font-semibold text-brand-purple-dark">
           Book 14:30
         </span>
-        <span className="rounded-full border border-slate-300 px-3.5 py-2 text-sm text-slate-700">
+        <span className="rounded-full border border-brand-sand px-3.5 py-2 text-sm text-slate-700">
           Show other times
         </span>
       </div>
@@ -140,7 +140,7 @@ export default function AiFeaturesPage() {
             {packages.map((p) => (
               <Card key={p.title} highlight={p.highlight}>
                 {p.highlight && <Badge>Start here</Badge>}
-                <h3 className="font-heading text-[22px] font-bold text-brand-indigo">{p.title}</h3>
+                <h3 className="font-heading text-[22px] font-semibold text-brand-indigo">{p.title}</h3>
                 <p className="text-[28px] font-bold">{p.price}</p>
                 <p className="text-sm text-slate-600">{p.time}</p>
                 <p className="leading-relaxed text-slate-700">{p.text}</p>
@@ -155,7 +155,7 @@ export default function AiFeaturesPage() {
           <SectionTitle className="mb-10">Good fits</SectionTitle>
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {fits.map((f) => (
-              <div key={f.title} className="rounded-2xl border border-slate-200 bg-white p-6">
+              <div key={f.title} className="rounded-2xl border border-brand-sand bg-white p-6">
                 <p className="mb-2 font-semibold text-brand-indigo">{f.title}</p>
                 <p className="leading-relaxed text-slate-600">{f.text}</p>
               </div>

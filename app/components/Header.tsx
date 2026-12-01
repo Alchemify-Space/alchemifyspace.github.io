@@ -15,16 +15,21 @@ import { mainNav, site } from "@/app/lib/site";
 
 function Logo() {
   return (
-    <Link href="/" className="flex items-center gap-2.5 text-brand-indigo">
+    <Link href="/" className="flex items-center gap-3 text-brand-indigo">
       <Image
         src="/images/logo/alchemify-icon.png"
         alt=""
         width={40}
         height={40}
-        className="rounded-full"
+        className="rounded-full ring-1 ring-brand-sand"
         priority
       />
-      <span className="font-heading text-xl font-bold">Alchemify Space</span>
+      <span className="flex flex-col leading-none">
+        <span className="font-heading text-[21px] font-semibold tracking-[-0.01em]">Alchemify Space</span>
+        <span className="mt-1 text-[10px] font-semibold uppercase tracking-[0.22em] text-brand-purple">
+          Software studio
+        </span>
+      </span>
     </Link>
   );
 }
@@ -34,18 +39,20 @@ export function Header() {
   const isActive = (href: string) => pathname?.startsWith(href);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-slate-200 bg-white/95 backdrop-blur">
-      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-4">
+    <header className="sticky top-0 z-50 border-b border-brand-sand/70 bg-brand-ivory/85 backdrop-blur-xl supports-[backdrop-filter]:bg-brand-ivory/75">
+      <div className="max-w-[1200px] mx-auto px-5 sm:px-8 h-[76px] flex items-center justify-between gap-4">
         <Logo />
 
-        <nav aria-label="Main" className="hidden lg:flex items-center gap-7 text-[15px] font-medium">
+        <nav aria-label="Main" className="hidden lg:flex items-center gap-8 text-[14.5px] font-medium">
           {mainNav.map((item) => (
             <Link
               key={item.href}
               href={item.href}
               aria-current={isActive(item.href) ? "page" : undefined}
-              className={`py-2.5 transition-colors hover:text-brand-purple ${
-                isActive(item.href) ? "text-brand-purple font-semibold" : "text-brand-indigo"
+              className={`relative py-2.5 transition-colors hover:text-brand-purple after:absolute after:inset-x-0 after:bottom-1 after:h-px after:origin-left after:bg-brand-gold after:transition-transform after:duration-300 ${
+                isActive(item.href)
+                  ? "text-brand-purple after:scale-x-100"
+                  : "text-brand-indigo/85 after:scale-x-0 hover:after:scale-x-100"
               }`}
             >
               {item.name}
@@ -53,7 +60,7 @@ export function Header() {
           ))}
           <Link
             href={site.bookingUrl}
-            className="rounded-lg bg-brand-gold px-5 py-3 font-semibold text-brand-indigo transition-colors hover:bg-brand-gold/90"
+            className="ml-2 rounded-full bg-brand-indigo px-6 py-3 font-semibold text-white transition-colors hover:bg-[#0e3049]"
           >
             Book a call
           </Link>
@@ -64,12 +71,12 @@ export function Header() {
             <button
               type="button"
               aria-label="Open menu"
-              className="lg:hidden inline-flex h-11 w-11 items-center justify-center rounded-lg text-brand-indigo hover:bg-brand-tint"
+              className="lg:hidden inline-flex h-11 w-11 items-center justify-center rounded-full text-brand-indigo hover:bg-brand-mist"
             >
               <Menu className="h-6 w-6" />
             </button>
           </SheetTrigger>
-          <SheetContent side="right" className="w-[300px] bg-white p-6">
+          <SheetContent side="right" className="w-[320px] bg-brand-ivory p-6">
             <SheetTitle className="sr-only">Menu</SheetTitle>
             <div className="mt-6 flex flex-col gap-6">
               <Logo />
@@ -78,7 +85,7 @@ export function Header() {
                   <SheetClose asChild key={item.href}>
                     <Link
                       href={item.href}
-                      className="border-b border-slate-100 py-3 text-lg font-medium text-brand-indigo hover:text-brand-purple"
+                      className="border-b border-brand-sand py-3.5 font-heading text-xl text-brand-indigo hover:text-brand-purple"
                     >
                       {item.name}
                     </Link>
@@ -87,7 +94,7 @@ export function Header() {
                 <SheetClose asChild>
                   <Link
                     href="/contact/"
-                    className="border-b border-slate-100 py-3 text-lg font-medium text-brand-indigo hover:text-brand-purple"
+                    className="border-b border-brand-sand py-3.5 font-heading text-xl text-brand-indigo hover:text-brand-purple"
                   >
                     Contact
                   </Link>
@@ -96,7 +103,7 @@ export function Header() {
               <SheetClose asChild>
                 <Link
                   href={site.bookingUrl}
-                  className="rounded-lg bg-brand-gold px-5 py-3 text-center font-semibold text-brand-indigo"
+                  className="rounded-full bg-brand-indigo px-5 py-3.5 text-center font-semibold text-white"
                 >
                   Book a call
                 </Link>

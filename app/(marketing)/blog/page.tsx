@@ -36,7 +36,7 @@ export default function BlogPage() {
             <span aria-hidden="true">/</span>
             <span aria-current="page" className="text-brand-cyan">Blog</span>
           </nav>
-          <h1 className="mb-4 font-heading text-4xl md:text-[52px] leading-[1.05] font-bold">Blog</h1>
+          <h1 className="mb-4 font-heading text-4xl md:text-[52px] leading-[1.05] font-semibold">Blog</h1>
           <p className="max-w-[620px] text-lg leading-relaxed text-slate-200">
             Notes on Flutter, Supabase and adding AI to mobile apps, from building client projects and
             our own products.

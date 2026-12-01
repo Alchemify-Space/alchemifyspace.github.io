@@ -18,14 +18,14 @@ export default function ContactPage() {
   return (
     <section>
       <Container className="pt-20 pb-24">
-        <h1 className="mb-3 font-heading text-4xl md:text-[52px] font-bold text-brand-indigo">
+        <h1 className="mb-3 font-heading text-4xl md:text-[52px] font-semibold text-brand-indigo">
           Let&apos;s talk about your project
         </h1>
         <p className="mb-12 max-w-[620px] text-lg md:text-[19px] text-slate-600">
           Tell us what you need, or book a call straight away. We reply within one working day.
         </p>
         <div className="flex flex-wrap items-start gap-12">
-          <div className="flex-[999_1_560px] min-w-0 rounded-[20px] border border-slate-200 p-6 sm:p-9">
+          <div className="flex-[999_1_560px] min-w-0 rounded-[20px] border border-brand-sand p-6 sm:p-9">
             <ContactForm />
           </div>
 
@@ -45,7 +45,7 @@ export default function ContactPage() {
                   {site.founder.role.toLowerCase()}
                 </p>
               </div>
-              <h2 className="mb-2 font-heading text-2xl font-bold">Prefer to talk?</h2>
+              <h2 className="mb-2 font-heading text-2xl font-semibold">Prefer to talk?</h2>
               <p className="mb-5 leading-relaxed text-slate-200">
                 {hasScheduler
                   ? "Pick a 20-minute slot. No preparation needed."
@@ -55,7 +55,7 @@ export default function ContactPage() {
                 {hasScheduler ? "Book a call" : "Chat on WhatsApp"}
               </ButtonLink>
             </div>
-            <div className="flex flex-col gap-4.5 rounded-[20px] border border-slate-200 p-7">
+            <div className="flex flex-col gap-4.5 rounded-[20px] border border-brand-sand p-7">
               <div>
                 <p className="mb-1 text-[13px] font-semibold text-slate-600">Email</p>
                 <CopyEmail

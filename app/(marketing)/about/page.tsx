@@ -1,7 +1,8 @@
 import Image from "next/image";
 import { pageMetadata } from "@/app/lib/seo";
-import { ButtonLink, CheckList, Container, CtaBand, Eyebrow, SectionTitle } from "@/app/components/marketing";
+import { ButtonLink, CheckList, Container, CtaBand, Eyebrow, PageHero, SectionTitle } from "@/app/components/marketing";
 import { site } from "@/app/lib/site";
+import { StudioVisual } from "@/app/components/StudioVisual";
 
 export const metadata = pageMetadata({
   title: "About",
@@ -14,6 +15,9 @@ const facts = [
   { label: "Legal name", value: site.legalName },
   { label: "Google Play", value: "Verified organisation developer: Alchemify Space" },
   { label: "Based in", value: "Lahore, Pakistan" },
+  { label: "SECP CUIN", value: site.secpCuin },
+  { label: "NTN", value: site.ntn },
+  { label: "D-U-N-S", value: site.duns },
 ];
 
 const principles = [
@@ -26,30 +30,16 @@ const principles = [
 export default function AboutPage() {
   return (
     <>
-      <section className="bg-brand-indigo text-white">
-        <Container className="py-20 md:py-24 flex flex-wrap items-center gap-14">
-          <div className="flex-[1_1_520px] min-w-0">
-            <Eyebrow onDark>About Alchemify Space</Eyebrow>
-            <h1 className="mb-6 font-heading text-4xl md:text-[52px] leading-[1.05] font-bold">
-              A software development company that ships.
-            </h1>
-            <p className="max-w-[580px] text-lg leading-relaxed text-slate-200">
-              We build web, mobile, backend, ecommerce, AI and cloud products for businesses and
-              agencies worldwide, and run our own ready-to-launch software.
-            </p>
-          </div>
-          <div className="relative flex-[0_1_420px] min-w-0">
-            <Image
-              src="/images/inner/web-developer.svg"
-              alt="Illustration of a software developer at work"
-              width={960}
-              height={758}
-              priority
-              className="w-full h-auto"
-            />
-          </div>
-        </Container>
-      </section>
+      <PageHero
+        eyebrow="About Alchemify Space"
+        title="A software development company that ships."
+        aside={<StudioVisual className="fade-up-delay flex-[0_1_480px]" />}
+      >
+        <p className="max-w-[580px] text-lg leading-relaxed text-slate-300">
+          We build web, mobile, backend, ecommerce, AI and cloud products for businesses and
+          agencies worldwide, and run our own ready-to-launch software.
+        </p>
+      </PageHero>
 
       <section>
         <Container className="py-20 md:py-24 grid gap-16 md:grid-cols-2">
@@ -91,7 +81,7 @@ export default function AboutPage() {
           <SectionTitle className="mb-8">Company details</SectionTitle>
           <dl className="grid gap-x-10 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
             {facts.map((f) => (
-              <div key={f.label} className="rounded-2xl border border-slate-200 bg-white p-6">
+              <div key={f.label} className="rounded-2xl border border-brand-sand bg-white p-6">
                 <dt className="mb-1 text-[13px] font-semibold text-slate-600">{f.label}</dt>
                 <dd className="font-medium text-brand-indigo">{f.value}</dd>
               </div>

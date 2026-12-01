@@ -1,19 +1,31 @@
 import Image from "next/image";
 import Link from "next/link";
 import { pageMetadata } from "@/app/lib/seo";
-import { ArrowRight, Check } from "lucide-react";
 import {
+  BadgeCheck,
+  Check,
+  Clock,
+  FileText,
+  Landmark,
+  LockKeyhole,
+  Quote,
+} from "lucide-react";
+import {
+  ArrowLink,
+  Badge,
   ButtonLink,
   Card,
   Container,
   CtaBand,
   Eyebrow,
+  SectionHeader,
   SectionTitle,
 } from "@/app/components/marketing";
 import { site } from "@/app/lib/site";
 import { industries, services } from "@/app/lib/services";
 import { JsonLd } from "@/app/components/JsonLd";
 import { OwnerScreen, StaffScreen } from "@/app/components/GlamioScreens";
+import { StudioVisual } from "@/app/components/StudioVisual";
 
 export const metadata = pageMetadata({
   title: "Alchemify Space | Full-Stack Software Development Company",
@@ -28,11 +40,26 @@ const shippedApps: { name: string; summary: string; href: string; linkLabel: str
 const testimonials: { quote: string; name: string; role: string }[] = [];
 
 const trustFacts = [
-  "Registered software company",
-  "Verified Google Play developer",
-  "NDA and white-label friendly",
-  "Fixed scope and written quotes",
-  "4+ hours overlap with UK and EU",
+  { icon: Landmark, label: "Registered company", detail: "Incorporated with SECP" },
+  { icon: BadgeCheck, label: "Verified developer", detail: "Google Play organisation account" },
+  { icon: LockKeyhole, label: "NDA and white-label", detail: "Your brand, your client" },
+  { icon: FileText, label: "Fixed, written quotes", detail: "Scope and milestones up front" },
+  { icon: Clock, label: "4+ hours overlap", detail: "With UK and EU working days" },
+];
+
+const principles = [
+  {
+    title: "You talk to the engineer",
+    text: "No account managers or hand-offs. The person on your call is the person writing your code.",
+  },
+  {
+    title: "Your code, from day one",
+    text: "Work lives in your repository. Once paid, you own all of it, with handover docs included.",
+  },
+  {
+    title: "No surprises on price",
+    text: "A fixed quote with milestones in writing. A small paid trial task first if you prefer.",
+  },
 ];
 
 const featuredProducts = [
@@ -109,15 +136,18 @@ export default function HomePage() {
           url: site.url,
         }}
       />
+
       {/* Hero */}
-      <section className="bg-brand-indigo text-white">
-        <Container className="py-20 md:py-24 flex flex-wrap items-center gap-16">
-          <div className="flex-[1_1_520px] min-w-0">
-            <Eyebrow onDark>{site.tagline}</Eyebrow>
-            <h1 className="font-heading text-4xl md:text-[56px] leading-[1.05] font-bold mb-6">
-              A software development company that ships.
+      <section className="relative overflow-hidden bg-navy-glow text-white">
+        <div aria-hidden="true" className="bg-grid-fine pointer-events-none absolute inset-0" />
+        <Container className="relative pt-20 pb-24 md:pt-28 md:pb-32 grid items-center gap-16 lg:grid-cols-[1.15fr_0.85fr]">
+          <div className="fade-up min-w-0">
+            <Eyebrow onDark>Software development company</Eyebrow>
+            <h1 className="mb-8 font-heading text-[44px] sm:text-[56px] lg:text-[72px] leading-[1.02] font-medium tracking-[-0.025em]">
+              Software, crafted with care and{" "}
+              <em className="text-gold-gradient pr-1">built to ship.</em>
             </h1>
-            <p className="mb-9 max-w-[580px] text-lg md:text-[19px] leading-relaxed text-slate-200">
+            <p className="mb-10 max-w-[560px] text-lg md:text-[19px] leading-relaxed text-slate-300">
               Web, mobile, backend, ecommerce, AI and cloud. We design, build and launch digital
               products for businesses and agencies worldwide, with a fixed scope and a written quote.
             </p>
@@ -127,44 +157,63 @@ export default function HomePage() {
                 See our work
               </ButtonLink>
             </div>
+            <p className="mt-10 flex items-center gap-2.5 text-sm text-slate-400">
+              <BadgeCheck className="h-4 w-4 text-brand-gold" aria-hidden="true" />
+              {site.legalName} · SECP CUIN {site.secpCuin}
+            </p>
           </div>
-          <PhoneMockup />
+
+          <StudioVisual className="fade-up-delay" />
         </Container>
       </section>
 
-      {/* Trust strip */}
-      <section aria-label="Company facts" className="border-b border-slate-200 bg-brand-mist">
-        <Container className="py-6 grid gap-x-6 gap-y-3 sm:grid-cols-2 lg:grid-cols-5 text-sm font-medium text-slate-700">
-          {trustFacts.map((fact) => (
-            <span key={fact}>{fact}</span>
+      {/* Credentials */}
+      <section aria-label="Company credentials" className="border-b border-brand-sand bg-white">
+        <Container className="grid gap-px overflow-hidden py-3 sm:py-0 sm:grid-cols-2 lg:grid-cols-5">
+          {trustFacts.map(({ icon: Icon, label, detail }) => (
+            <div key={label} className="flex items-start gap-3.5 py-4 sm:py-6 lg:py-7 lg:px-5 first:lg:pl-0">
+              <Icon className="mt-0.5 h-5 w-5 flex-none text-brand-gold-deep" aria-hidden="true" />
+              <div>
+                <p className="text-[15px] font-semibold text-brand-indigo">{label}</p>
+                <p className="text-[13px] text-slate-500">{detail}</p>
+              </div>
+            </div>
           ))}
         </Container>
       </section>
 
       {/* Services */}
       <section id="services">
-        <Container className="py-20 md:py-24">
-          <SectionTitle className="mb-3">What we do</SectionTitle>
-          <p className="mb-12 max-w-[660px] text-lg text-slate-600">
-            End-to-end engineering, one accountable team. Pick a single service or hand us the whole
-            product.
-          </p>
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {services.map((s) => {
+        <Container className="py-24 md:py-32">
+          <SectionHeader
+            eyebrow="What we do"
+              title="End-to-end engineering, one accountable team."
+              lead="Pick a single service or hand us the whole product. Either way, one team owns the result."
+          />
+          <div className="grid gap-px overflow-hidden rounded-[24px] border border-brand-sand bg-brand-sand sm:grid-cols-2 lg:grid-cols-4">
+            {services.map((s, i) => {
               const Icon = s.icon;
               return (
                 <Link
                   key={s.slug}
                   href={`/services/${s.slug}/`}
-                  className="group flex flex-col gap-3.5 rounded-2xl border border-slate-200 bg-white p-6 transition-shadow hover:shadow-md"
+                  className="group relative flex flex-col gap-4 bg-white p-8 transition-colors duration-300 hover:bg-brand-ivory"
                 >
-                  <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-brand-tint text-brand-purple">
-                    <Icon className="h-5 w-5" aria-hidden="true" />
-                  </span>
-                  <h3 className="font-heading text-lg font-bold text-brand-indigo">{s.name}</h3>
+                  <div className="flex items-center justify-between">
+                    <span className="inline-flex h-12 w-12 items-center justify-center rounded-full border border-brand-sand bg-brand-ivory text-brand-purple transition-colors duration-300 group-hover:border-brand-gold group-hover:bg-white">
+                      <Icon className="h-5 w-5" aria-hidden="true" />
+                    </span>
+                    <span className="font-heading text-sm italic text-slate-400">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                  </div>
+                  <h3 className="mt-2 font-heading text-[22px] leading-snug font-medium text-brand-indigo">{s.name}</h3>
                   <p className="text-[15px] leading-relaxed text-slate-600">{s.short}</p>
-                  <span className="mt-auto inline-flex items-center gap-1.5 text-sm font-semibold text-brand-purple group-hover:text-brand-purple-dark">
-                    Explore <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  <span className="mt-auto pt-2 text-sm font-semibold text-brand-purple">
+                    Explore{" "}
+                    <span aria-hidden="true" className="inline-block transition-transform duration-300 group-hover:translate-x-1">
+                      →
+                    </span>
                   </span>
                 </Link>
               );
@@ -173,77 +222,76 @@ export default function HomePage() {
         </Container>
       </section>
 
-      {/* Featured products */}
+      {/* Principles */}
       <section className="bg-brand-mist">
-        <Container className="py-20 md:py-24">
-          <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
-            <div>
-              <SectionTitle className="mb-3">Products we have shipped</SectionTitle>
-              <p className="max-w-[620px] text-lg text-slate-600">
-                Our own ready-to-launch software, built on the same engine we use for clients.
-              </p>
-            </div>
-            <Link
-              href="/work/"
-              className="inline-flex items-center gap-1.5 font-semibold text-brand-purple hover:text-brand-purple-dark"
-            >
-              All work <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
+        <Container className="py-24 md:py-32 grid gap-16 lg:grid-cols-[0.9fr_1.1fr]">
+          <SectionHeader
+            className="mb-0"
+            eyebrow="Why clients trust us"
+            title="Small enough to care. Serious enough to deliver."
+            lead="We run every project the way we would want ours run: in the open, in writing, and with the code in your hands."
+          />
+          <div className="flex flex-col">
+            {principles.map((p, i) => (
+              <div key={p.title} className="flex gap-8 border-t border-brand-sand py-8 last:border-b">
+                <span className="font-heading text-[40px] leading-none italic text-brand-gold-deep">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <div>
+                  <h3 className="mb-2 font-heading text-2xl font-medium text-brand-indigo">{p.title}</h3>
+                  <p className="text-[17px] leading-relaxed text-slate-600">{p.text}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </Container>
+      </section>
+
+      {/* Featured products */}
+      <section>
+        <Container className="py-24 md:py-32">
+          <div className="flex flex-wrap items-end justify-between gap-6">
+            <SectionHeader
+              eyebrow="Proof, not promises"
+              title="Products we have shipped."
+              lead="Our own software, live in the stores and on the market, built on the same engine we use for clients."
+            />
+            <ArrowLink href="/work/" className="mb-14">
+              All work
+            </ArrowLink>
           </div>
           <div className="grid gap-6 md:grid-cols-3">
             {featuredProducts.map((p) => (
               <Card key={p.name}>
-                <p className="text-[13px] font-semibold uppercase tracking-[0.06em] text-brand-purple">
-                  {p.category}
-                </p>
-                <span className="self-start rounded-full bg-brand-tint px-2.5 py-1 text-xs font-semibold text-brand-purple-dark">
-                  {p.badge}
-                </span>
-                <h3 className="font-heading text-2xl font-bold text-brand-indigo">{p.name}</h3>
+                <div className="flex items-center justify-between gap-3">
+                  <p className="text-xs font-semibold uppercase tracking-[0.16em] text-slate-500">{p.category}</p>
+                  <Badge>{p.badge}</Badge>
+                </div>
+                <h3 className="mt-6 font-heading text-[30px] font-medium text-brand-indigo">{p.name}</h3>
                 <p className="leading-relaxed text-slate-600">{p.text}</p>
-                <Link
-                  href={p.href}
-                  className="mt-auto inline-flex items-center gap-1.5 font-semibold text-brand-purple hover:text-brand-purple-dark"
-                >
-                  View <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </Link>
+                <ArrowLink href={p.href} className="mt-auto pt-4">
+                  View {p.name}
+                </ArrowLink>
               </Card>
             ))}
           </div>
         </Container>
       </section>
 
-      {/* Industries */}
-      <section>
-        <Container className="py-20 md:py-24">
-          <SectionTitle className="mb-3">Industries we serve</SectionTitle>
-          <p className="mb-10 max-w-[640px] text-lg text-slate-600">
-            Domain knowledge that shortens the learning curve on your project.
-          </p>
-          <div className="flex flex-wrap gap-2.5">
-            {industries.map((i) => (
-              <span
-                key={i}
-                className="rounded-full border border-slate-300 px-4 py-2 text-[15px] text-slate-700"
-              >
-                {i}
-              </span>
-            ))}
-          </div>
-        </Container>
-      </section>
-
       {/* Glamio spotlight */}
-      <section className="bg-brand-mist">
-        <Container className="py-20 md:py-24 flex flex-wrap items-center gap-14">
+      <section className="relative overflow-hidden bg-navy-glow text-white">
+        <div aria-hidden="true" className="bg-grid-fine pointer-events-none absolute inset-0" />
+        <Container className="relative py-24 md:py-32 flex flex-wrap items-center gap-16">
           <div className="flex-[1_1_480px] min-w-0">
-            <Eyebrow>Featured product</Eyebrow>
-            <SectionTitle className="mb-4">Glamio: salon and barber booking</SectionTitle>
-            <p className="mb-6 text-lg leading-relaxed text-slate-600">
+            <Eyebrow onDark>Featured product</Eyebrow>
+            <SectionTitle onDark className="mb-5">
+              Glamio: salon and barber booking.
+            </SectionTitle>
+            <p className="mb-8 text-lg leading-relaxed text-slate-300">
               A complete booking system we built and run ourselves: customer app, staff app and owner
               admin. It is the same engine we use for client projects.
             </p>
-            <ul className="mb-8 grid gap-x-6 gap-y-3 text-slate-700 sm:grid-cols-2">
+            <ul className="mb-10 grid gap-x-8 gap-y-4 text-slate-200 sm:grid-cols-2">
               {[
                 "Live free-time booking, no double bookings",
                 "Staff schedules that update live",
@@ -252,36 +300,34 @@ export default function HomePage() {
                 "Owner dashboard and calendar",
                 "Set up in minutes on Supabase",
               ].map((f) => (
-                <li key={f} className="flex gap-2">
-                  <Check className="mt-0.5 h-5 w-5 flex-none text-brand-purple" aria-hidden="true" />
+                <li key={f} className="flex gap-3">
+                  <Check className="mt-1 h-4 w-4 flex-none text-brand-gold" aria-hidden="true" />
                   {f}
                 </li>
               ))}
             </ul>
             <div className="flex flex-wrap gap-4">
-              <ButtonLink href="/products/" variant="indigo">
-                View Glamio
-              </ButtonLink>
-              <ButtonLink href="/contact/" variant="outline">
+              <ButtonLink href="/products/">View Glamio</ButtonLink>
+              <ButtonLink href="/contact/" variant="outline-light">
                 Need it customised?
               </ButtonLink>
             </div>
           </div>
-          <div className="flex-[1_1_400px] min-w-0 grid grid-cols-2 gap-6 text-slate-600" aria-hidden="true">
+          <div className="flex-[1_1_400px] min-w-0 grid grid-cols-2 gap-6 text-slate-300" aria-hidden="true">
             <StaffScreen className="w-full max-w-[230px] justify-self-end" />
-            <OwnerScreen className="mt-12 w-full max-w-[230px]" />
+            <OwnerScreen className="mt-14 w-full max-w-[230px]" />
           </div>
         </Container>
 
         {shippedApps.length > 0 && (
-          <Container className="pb-20 md:pb-24">
-            <h3 className="mb-6 font-heading text-2xl font-bold text-brand-indigo">Apps we have shipped</h3>
+          <Container className="relative pb-24 md:pb-32">
+            <h3 className="mb-6 font-heading text-2xl font-medium">Apps we have shipped</h3>
             <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {shippedApps.map((app) => (
-                <div key={app.name} className="rounded-2xl border border-slate-200 bg-white p-6">
-                  <p className="mb-2 font-semibold text-brand-indigo">{app.name}</p>
-                  <p className="mb-4 leading-normal text-slate-600">{app.summary}</p>
-                  <a href={app.href} className="text-sm font-semibold text-brand-purple hover:text-brand-purple-dark">
+                <div key={app.name} className="rounded-2xl border border-white/10 bg-white/5 p-6">
+                  <p className="mb-2 font-semibold">{app.name}</p>
+                  <p className="mb-4 leading-normal text-slate-300">{app.summary}</p>
+                  <a href={app.href} className="text-sm font-semibold text-brand-gold">
                     {app.linkLabel} →
                   </a>
                 </div>
@@ -293,15 +339,20 @@ export default function HomePage() {
 
       {/* Process */}
       <section>
-        <Container className="py-20 md:py-24">
-          <SectionTitle className="mb-12">How a project runs</SectionTitle>
-          <ol className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+        <Container className="py-24 md:py-32">
+          <SectionHeader
+            eyebrow="How we work"
+            title="A clear path from first call to launch."
+            lead="Four steps, agreed in writing before any work starts."
+          />
+          <ol className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
             {steps.map((s, i) => (
-              <li key={s.title} className="border-t-[3px] border-brand-gold pt-5">
-                <p className="mb-2 font-heading text-[15px] font-semibold text-brand-purple">
-                  {String(i + 1).padStart(2, "0")}
+              <li key={s.title} className="relative border-t border-brand-sand pt-8">
+                <span aria-hidden="true" className="absolute -top-px left-0 h-px w-14 bg-brand-gold" />
+                <p className="mb-4 font-heading text-[15px] italic text-brand-gold-deep">
+                  Step {String(i + 1).padStart(2, "0")}
                 </p>
-                <h3 className="mb-2 text-xl font-semibold text-brand-indigo">{s.title}</h3>
+                <h3 className="mb-3 font-heading text-[22px] font-medium text-brand-indigo">{s.title}</h3>
                 <p className="leading-relaxed text-slate-600">{s.text}</p>
               </li>
             ))}
@@ -309,68 +360,99 @@ export default function HomePage() {
         </Container>
       </section>
 
-      {/* Stack */}
-      <section className="bg-brand-indigo text-white">
-        <Container className="py-16 md:py-[72px] flex flex-wrap items-center justify-between gap-8">
-          <div className="flex-[1_1_480px] min-w-0">
-            <h2 className="mb-3 font-heading text-3xl font-bold">The stack we build with</h2>
-            <p className="leading-relaxed text-slate-200">
+      {/* Stack and industries */}
+      <section className="bg-brand-mist">
+        <Container className="py-24 md:py-32 grid gap-16 lg:grid-cols-2">
+          <div>
+            <Eyebrow>Technology</Eyebrow>
+            <h2 className="mb-4 font-heading text-[32px] md:text-[38px] leading-tight font-medium text-brand-indigo">
+              The stack we build with
+            </h2>
+            <p className="mb-8 text-lg leading-relaxed text-slate-600">
               Modern tools, proven in production across our own products and client work.
             </p>
+            <div className="flex flex-wrap gap-2.5">
+              {stack.map((s) => (
+                <span
+                  key={s}
+                  className="rounded-full border border-brand-sand bg-white px-4 py-2 text-[14.5px] text-slate-700"
+                >
+                  {s}
+                </span>
+              ))}
+            </div>
           </div>
-          <div className="flex-[1_1_480px] flex flex-wrap gap-2.5">
-            {stack.map((s) => (
-              <span key={s} className="rounded-full border border-brand-chip px-4 py-2 text-[15px]">
-                {s}
-              </span>
-            ))}
+          <div>
+            <Eyebrow>Industries</Eyebrow>
+            <h2 className="mb-4 font-heading text-[32px] md:text-[38px] leading-tight font-medium text-brand-indigo">
+              Industries we serve
+            </h2>
+            <p className="mb-8 text-lg leading-relaxed text-slate-600">
+              Domain knowledge that shortens the learning curve on your project.
+            </p>
+            <div className="flex flex-wrap gap-2.5">
+              {industries.map((i) => (
+                <span
+                  key={i}
+                  className="rounded-full border border-brand-sand bg-white px-4 py-2 text-[14.5px] text-slate-700"
+                >
+                  {i}
+                </span>
+              ))}
+            </div>
           </div>
         </Container>
       </section>
 
-      {/* About */}
+      {/* Founder */}
       <section id="about">
-        <Container className="py-20 md:py-24 flex flex-wrap items-center gap-14">
-          <div className="relative flex-[0_1_380px] min-w-0">
+        <Container className="py-24 md:py-32 grid items-center gap-16 lg:grid-cols-[1fr_1.1fr]">
+          <figure className="relative mx-auto w-full max-w-[480px]">
+            <div aria-hidden="true" className="absolute -bottom-4 -right-4 h-full w-full rounded-[28px] border border-brand-gold/50" />
             <Image
-              src="/images/inner/web-developer.svg"
-              alt="Illustration of a software developer at work"
-              width={960}
-              height={758}
-              priority
-              className="w-full h-auto"
+              src={site.founder.deskPhoto}
+              alt={`${site.founder.name} at work in the ${site.name} office`}
+              width={760}
+              height={600}
+              sizes="(min-width: 1024px) 480px, 90vw"
+              className="relative aspect-[760/600] w-full rounded-[28px] object-cover"
             />
-          </div>
-          <div className="flex-[1_1_480px] min-w-0">
+          </figure>
+          <div className="min-w-0">
             <Eyebrow>Who you work with</Eyebrow>
-            <SectionTitle className="mb-4">Javeed Ishaq, founder and lead developer</SectionTitle>
-            <p className="mb-4 text-lg leading-relaxed text-slate-700">
-              Javeed builds Flutter apps, Next.js web platforms, Supabase backends and AI features, and
-              shares how on the Alchemify Space YouTube channel.
+            <Quote className="mb-6 h-10 w-10 text-brand-gold" aria-hidden="true" />
+            <blockquote className="mb-8 font-heading text-[28px] md:text-[36px] leading-[1.25] italic text-brand-indigo">
+              You talk to the person who writes the code. No account managers, no hand-offs, and no
+              surprises on the invoice.
+            </blockquote>
+            <p className="mb-1 font-semibold text-brand-indigo">{site.founder.name}</p>
+            <p className="mb-6 text-slate-600">
+              {site.founder.role}. Builds Flutter apps, Next.js platforms, Supabase backends and AI
+              features, and shares how on the {site.name} YouTube channel.
             </p>
-            <p className="mb-6 text-lg leading-relaxed text-slate-700">
-              You talk to the person who writes the code. No account managers, no hand-offs.
-            </p>
-            <a
-              href={site.youtube}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 font-semibold text-brand-purple hover:text-brand-purple-dark"
-            >
-              Watch us build on YouTube <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </a>
+            <div className="flex flex-wrap gap-x-8 gap-y-3">
+              <ArrowLink href="/about/">About the company</ArrowLink>
+              <a
+                href={site.youtube}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 font-semibold text-brand-purple hover:text-brand-purple-dark"
+              >
+                Watch us build on YouTube →
+              </a>
+            </div>
           </div>
         </Container>
       </section>
 
       {testimonials.length > 0 && (
         <section className="bg-brand-mist">
-          <Container className="py-20 md:py-24">
-            <SectionTitle className="mb-10">What clients say</SectionTitle>
+          <Container className="py-24 md:py-32">
+            <SectionHeader eyebrow="Clients" title="What clients say" />
             <div className="grid gap-6 md:grid-cols-2">
               {testimonials.map((t) => (
-                <figure key={t.name} className="rounded-2xl border border-slate-200 bg-white p-7">
-                  <blockquote className="mb-5 text-[17px] leading-relaxed text-slate-700">
+                <figure key={t.name} className="rounded-[20px] border border-brand-sand bg-white p-9">
+                  <blockquote className="mb-6 font-heading text-xl leading-relaxed italic text-brand-indigo">
                     &ldquo;{t.quote}&rdquo;
                   </blockquote>
                   <figcaption className="text-sm text-slate-600">
@@ -384,64 +466,41 @@ export default function HomePage() {
       )}
 
       {/* FAQ */}
-      <section className={testimonials.length > 0 ? "" : "bg-brand-mist"}>
-        <Container className="max-w-[880px] py-20 md:py-24">
-          <SectionTitle className="mb-8">Common questions</SectionTitle>
+      <section className="bg-brand-mist">
+        <Container className="py-24 md:py-32 grid gap-12 lg:grid-cols-[0.8fr_1.2fr]">
+          <div>
+            <SectionHeader
+              className="mb-6"
+              eyebrow="FAQ"
+              title="Common questions"
+              lead="Straight answers before you get in touch."
+            />
+            <ArrowLink href="/faq/">More questions</ArrowLink>
+          </div>
           <div>
             {faqs.map((f, i) => (
               <details
                 key={f.q}
                 open={i === 0}
-                className={`border-t border-slate-200 py-5 ${i === faqs.length - 1 ? "border-b" : ""}`}
+                className="group border-t border-brand-sand py-6 last:border-b"
               >
-                <summary className="cursor-pointer text-lg font-semibold text-brand-indigo">{f.q}</summary>
-                <p className="mt-3 leading-relaxed text-slate-600">{f.a}</p>
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-6 font-heading text-xl font-medium text-brand-indigo [&::-webkit-details-marker]:hidden">
+                  {f.q}
+                  <span
+                    aria-hidden="true"
+                    className="inline-flex h-8 w-8 flex-none items-center justify-center rounded-full border border-brand-sand text-lg text-brand-purple transition-transform duration-300 group-open:rotate-45"
+                  >
+                    +
+                  </span>
+                </summary>
+                <p className="mt-4 max-w-[600px] leading-relaxed text-slate-600">{f.a}</p>
               </details>
             ))}
           </div>
-          <Link href="/faq/" className="mt-6 inline-block font-semibold text-brand-purple hover:text-brand-purple-dark">
-            More questions →
-          </Link>
         </Container>
       </section>
 
       <CtaBand title="Have a project in mind? Let's scope it." buttonLabel="Get a quote" href="/contact/" />
     </>
-  );
-}
-
-function PhoneMockup() {
-  return (
-    <div className="hidden sm:flex flex-[0_1_320px] justify-center" aria-hidden="true">
-      <div className="w-[300px] rounded-[44px] bg-brand-ink p-3">
-        <div className="flex flex-col gap-3.5 rounded-[34px] bg-white px-5 py-7 text-slate-900">
-          <p className="text-xs text-slate-600">Book at</p>
-          <p className="-mt-2.5 font-heading text-[22px] font-bold text-brand-indigo">Studio Nine</p>
-          <div className="flex flex-col gap-2 text-sm">
-            <div className="flex justify-between rounded-xl border-[1.5px] border-brand-gold bg-brand-tint p-3">
-              <span className="font-semibold">Skin fade</span>
-              <span className="text-slate-600">45 min</span>
-            </div>
-            <div className="flex justify-between rounded-xl border border-slate-200 p-3">
-              <span className="font-semibold">Beard trim</span>
-              <span className="text-slate-600">20 min</span>
-            </div>
-          </div>
-          <p className="mt-1.5 text-[13px] font-semibold">Saturday, 14 Nov</p>
-          <div className="grid grid-cols-3 gap-2 text-center text-[13px]">
-            <span className="rounded-lg border border-slate-200 py-2">10:00</span>
-            <span className="rounded-lg bg-brand-indigo py-2 text-white">14:30</span>
-            <span className="rounded-lg border border-slate-200 py-2">16:00</span>
-          </div>
-          <div className="mt-1.5 rounded-xl bg-brand-mist p-3 text-[13px] leading-normal">
-            <p className="mb-1 font-semibold text-brand-indigo">AI assistant</p>
-            <p className="text-slate-700">&ldquo;Ali is free at 14:30 for a skin fade. Book it?&rdquo;</p>
-          </div>
-          <div className="mt-2 rounded-xl bg-brand-gold p-3.5 text-center text-[15px] font-semibold text-brand-indigo">
-            Confirm booking
-          </div>
-        </div>
-      </div>
-    </div>
   );
 }

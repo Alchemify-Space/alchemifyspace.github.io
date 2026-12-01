@@ -71,7 +71,7 @@ export default async function BlogPostPage({ params }: PageProps) {
                         <span aria-hidden="true">/</span>
                         <span className="text-brand-cyan">{post.category}</span>
                     </nav>
-                    <h1 className="mb-5 font-heading text-3xl md:text-[44px] leading-[1.1] font-bold">
+                    <h1 className="mb-5 font-heading text-3xl md:text-[44px] leading-[1.1] font-semibold">
                         {post.title}
                     </h1>
                     <p className="mb-6 text-lg leading-relaxed text-slate-200">{post.excerpt}</p>
@@ -99,7 +99,7 @@ export default async function BlogPostPage({ params }: PageProps) {
 
                     <Link
                         href="/blog/"
-                        className="mt-10 inline-flex items-center gap-2 border-t border-slate-200 pt-8 font-medium text-brand-purple hover:text-brand-purple-dark"
+                        className="mt-10 inline-flex items-center gap-2 border-t border-brand-sand pt-8 font-medium text-brand-purple hover:text-brand-purple-dark"
                     >
                         <ArrowLeft className="w-4 h-4" aria-hidden="true" />
                         Back to all articles

@@ -75,7 +75,7 @@ export default function WorkPage() {
               <Link
                 key={w.name}
                 href={w.href}
-                className="group flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-7 transition-shadow hover:shadow-md"
+                className="group flex flex-col gap-3 rounded-2xl border border-brand-sand bg-white p-7 transition-shadow hover:shadow-md"
               >
                 <div className="flex items-center justify-between gap-3">
                   <span className="text-[13px] font-semibold uppercase tracking-[0.06em] text-brand-purple">
@@ -83,7 +83,7 @@ export default function WorkPage() {
                   </span>
                   <Badge tone={w.status === "Live" ? "accent" : "muted"}>{w.status}</Badge>
                 </div>
-                <h3 className="font-heading text-2xl font-bold text-brand-indigo">{w.name}</h3>
+                <h3 className="font-heading text-2xl font-semibold text-brand-indigo">{w.name}</h3>
                 <p className="leading-relaxed text-slate-600">{w.summary}</p>
                 <span className="mt-auto font-semibold text-brand-purple group-hover:text-brand-purple-dark">
                   {w.linkLabel} →

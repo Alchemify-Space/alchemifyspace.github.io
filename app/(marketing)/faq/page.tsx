@@ -97,10 +97,10 @@ export default function FaqPage() {
   return (
     <>
       <JsonLd data={faqJsonLd} />
-      <section className="border-b border-slate-200 bg-brand-mist">
+      <section className="border-b border-brand-sand bg-brand-mist">
         <Container className="pt-20 pb-14">
           <Eyebrow>FAQ</Eyebrow>
-          <h1 className="font-heading text-4xl md:text-[52px] font-bold text-brand-indigo">
+          <h1 className="font-heading text-4xl md:text-[52px] font-semibold text-brand-indigo">
             Questions, answered plainly
           </h1>
         </Container>
@@ -113,7 +113,7 @@ export default function FaqPage() {
               {g.items.map((f, i) => (
                 <details
                   key={f.q}
-                  className={`border-t border-slate-200 py-5 ${i === g.items.length - 1 ? "border-b" : ""}`}
+                  className={`border-t border-brand-sand py-5 ${i === g.items.length - 1 ? "border-b" : ""}`}
                 >
                   <summary className="cursor-pointer text-lg font-semibold text-brand-indigo">{f.q}</summary>
                   <p className="mt-3 leading-relaxed text-slate-600">{f.a}</p>

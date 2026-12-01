@@ -94,7 +94,7 @@ export default function ProductsPage() {
         <Container className="py-20 md:py-[88px] flex flex-wrap items-center gap-14">
           <div className="flex-[1_1_520px] min-w-0">
             <Eyebrow onDark>Glamio · Flutter + Supabase</Eyebrow>
-            <h2 className="mb-5 font-heading text-3xl md:text-5xl leading-[1.1] font-bold">
+            <h2 className="mb-5 font-heading text-3xl md:text-5xl leading-[1.1] font-semibold">
               The salon booking app with no PHP server to babysit.
             </h2>
             <p className="mb-8 text-lg leading-relaxed text-slate-200">
@@ -129,8 +129,8 @@ export default function ProductsPage() {
           <SectionTitle className="mb-10">Everything a salon runs on</SectionTitle>
           <div className="grid gap-6 md:grid-cols-3">
             {roles.map((r) => (
-              <div key={r.title} className="rounded-2xl border border-slate-200 p-7">
-                <h3 className="mb-4 font-heading text-[22px] font-bold text-brand-indigo">{r.title}</h3>
+              <div key={r.title} className="rounded-2xl border border-brand-sand p-7">
+                <h3 className="mb-4 font-heading text-[22px] font-semibold text-brand-indigo">{r.title}</h3>
                 <ul className="list-disc pl-5 leading-loose text-slate-700">
                   {r.items.map((it) => (
                     <li key={it}>{it}</li>
@@ -147,7 +147,7 @@ export default function ProductsPage() {
           <SectionTitle className="mb-10">Why buyers pick Glamio</SectionTitle>
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {reasons.map((r) => (
-              <div key={r.title} className="rounded-2xl border border-slate-200 bg-white p-6">
+              <div key={r.title} className="rounded-2xl border border-brand-sand bg-white p-6">
                 <p className="mb-2 font-semibold text-brand-indigo">{r.title}</p>
                 <p className="leading-relaxed text-slate-600">{r.text}</p>
               </div>
@@ -162,7 +162,7 @@ export default function ProductsPage() {
           <p className="mb-10 text-lg text-slate-600">Same code in every option. You choose how much we do.</p>
           <div className="grid gap-6 md:grid-cols-3">
             <Card>
-              <h3 className="font-heading text-[22px] font-bold text-brand-indigo">Source code</h3>
+              <h3 className="font-heading text-[22px] font-semibold text-brand-indigo">Source code</h3>
               <p className="text-3xl font-bold">$59</p>
               <p className="leading-relaxed text-slate-600">
                 Regular licence on CodeCanyon. Full source, docs, setup video and 6 months of support.
@@ -172,7 +172,7 @@ export default function ProductsPage() {
               </ButtonLink>
             </Card>
             <Card highlight>
-              <h3 className="font-heading text-[22px] font-bold text-brand-indigo">Branded for you</h3>
+              <h3 className="font-heading text-[22px] font-semibold text-brand-indigo">Branded for you</h3>
               <p className="text-3xl font-bold">from $1,500</p>
               <p className="leading-relaxed text-slate-600">
                 Your name, logo, colours and services set up, then published to Google Play and the App
@@ -183,7 +183,7 @@ export default function ProductsPage() {
               </ButtonLink>
             </Card>
             <Card>
-              <h3 className="font-heading text-[22px] font-bold text-brand-indigo">Custom features</h3>
+              <h3 className="font-heading text-[22px] font-semibold text-brand-indigo">Custom features</h3>
               <p className="text-3xl font-bold">Quoted</p>
               <p className="leading-relaxed text-slate-600">
                 Online payments, multi-location, loyalty or an AI booking assistant, added to your copy.

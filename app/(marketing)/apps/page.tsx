@@ -32,10 +32,10 @@ const apps = [
 
 export default function AppsPage() {
   return (
-    <section className="border-b border-slate-200 bg-brand-mist">
+    <section className="border-b border-brand-sand bg-brand-mist">
       <Container className="pt-20 pb-20">
         <Eyebrow>Apps</Eyebrow>
-        <h1 className="mb-4 max-w-[760px] font-heading text-4xl md:text-[52px] leading-[1.05] font-bold text-brand-indigo">
+        <h1 className="mb-4 max-w-[760px] font-heading text-4xl md:text-[52px] leading-[1.05] font-semibold text-brand-indigo">
           Small apps that respect your privacy.
         </h1>
         <p className="mb-12 max-w-[640px] text-lg md:text-[19px] leading-relaxed text-slate-600">
@@ -49,7 +49,7 @@ export default function AppsPage() {
               className="flex flex-col gap-2.5 rounded-2xl border-2 border-brand-gold bg-white p-7 transition-shadow hover:shadow-md"
             >
               <Badge>{app.status}</Badge>
-              <span className="font-heading text-2xl font-bold text-brand-indigo">{app.name}</span>
+              <span className="font-heading text-2xl font-semibold text-brand-indigo">{app.name}</span>
               <span className="leading-relaxed text-slate-600">{app.tagline}</span>
             </Link>
           ))}

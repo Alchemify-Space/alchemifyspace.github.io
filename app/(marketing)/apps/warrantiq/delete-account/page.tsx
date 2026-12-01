@@ -19,7 +19,7 @@ export default function DeleteAccountPage() {
         ← WarrantIQ
       </Link>
 
-      <h1 className="mt-6 font-heading text-4xl font-bold text-brand-indigo md:text-5xl">
+      <h1 className="mt-6 font-heading text-4xl font-semibold text-brand-indigo md:text-5xl">
         Delete your WarrantIQ account
       </h1>
       <p className="mt-2 text-sm text-slate-700">
@@ -27,7 +27,7 @@ export default function DeleteAccountPage() {
       </p>
 
       <section className="mt-10 space-y-3 leading-relaxed text-slate-700">
-        <h2 className="font-heading text-2xl font-bold text-brand-indigo">
+        <h2 className="font-heading text-2xl font-semibold text-brand-indigo">
           How to request deletion
         </h2>
         <p>
@@ -51,7 +51,7 @@ export default function DeleteAccountPage() {
       </section>
 
       <section className="mt-10 space-y-3 leading-relaxed text-slate-700">
-        <h2 className="font-heading text-2xl font-bold text-brand-indigo">
+        <h2 className="font-heading text-2xl font-semibold text-brand-indigo">
           What we delete
         </h2>
         <ul className="list-disc space-y-2 pl-5">
@@ -63,7 +63,7 @@ export default function DeleteAccountPage() {
       </section>
 
       <section className="mt-10 space-y-3 leading-relaxed text-slate-700">
-        <h2 className="font-heading text-2xl font-bold text-brand-indigo">
+        <h2 className="font-heading text-2xl font-semibold text-brand-indigo">
           What we may keep
         </h2>
         <ul className="list-disc space-y-2 pl-5">
@@ -80,7 +80,7 @@ export default function DeleteAccountPage() {
       </section>
 
       <section className="mt-10 space-y-3 leading-relaxed text-slate-700">
-        <h2 className="font-heading text-2xl font-bold text-brand-indigo">
+        <h2 className="font-heading text-2xl font-semibold text-brand-indigo">
           Delete some data without closing the account
         </h2>
         <p>

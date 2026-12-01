@@ -24,7 +24,7 @@ function Section({
 }) {
   return (
     <section className="mt-10">
-      <h2 className="font-heading text-2xl font-bold text-brand-indigo">{title}</h2>
+      <h2 className="font-heading text-2xl font-semibold text-brand-indigo">{title}</h2>
       <div className="mt-3 space-y-3 leading-relaxed text-slate-700">
         {children}
       </div>
@@ -40,7 +40,7 @@ export default function TermsPage() {
         ← WarrantIQ
       </Link>
 
-      <h1 className="mt-6 font-heading text-4xl font-bold text-brand-indigo md:text-5xl">
+      <h1 className="mt-6 font-heading text-4xl font-semibold text-brand-indigo md:text-5xl">
         Terms of use
       </h1>
       <p className="mt-2 text-sm text-slate-700">
@@ -290,7 +290,7 @@ export default function TermsPage() {
         </p>
       </Section>
 
-      <p className="mt-12 border-t border-slate-200 pt-6 text-xs leading-5 text-slate-700">
+      <p className="mt-12 border-t border-brand-sand pt-6 text-xs leading-5 text-slate-700">
         These terms are provided for transparency. They do not constitute legal
         advice. You may wish to consult a lawyer for requirements that apply to
         you.

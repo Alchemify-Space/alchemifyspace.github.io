@@ -65,7 +65,7 @@ export default function BijliUnitTrackerPage() {
       >
         <div className="mb-6 flex items-center gap-4">
           <Image src={`${IMG}/icon-192.png`} alt="Bijli Unit Tracker app icon" width={72} height={72} className="rounded-2xl" />
-          <span className="font-heading text-2xl font-bold">Bijli Unit Tracker</span>
+          <span className="font-heading text-2xl font-semibold">Bijli Unit Tracker</span>
         </div>
         <p className="mb-8 max-w-[560px] text-lg leading-relaxed text-slate-200">
           Going over 200 units can turn a small electricity bill into a big one. See how many units you
@@ -90,7 +90,7 @@ export default function BijliUnitTrackerPage() {
                 alt={s.alt}
                 width={540}
                 height={960}
-                className="h-auto w-full rounded-2xl border border-slate-200 shadow-sm"
+                className="h-auto w-full rounded-2xl border border-brand-sand shadow-sm"
               />
             ))}
           </div>
@@ -98,11 +98,11 @@ export default function BijliUnitTrackerPage() {
       </section>
 
       {YOUTUBE_VIDEO_ID ? (
-        <section className="border-t border-slate-200 bg-brand-mist">
+        <section className="border-t border-brand-sand bg-brand-mist">
           <Container className="py-16 md:py-20">
             <Eyebrow>Watch</Eyebrow>
             <SectionTitle className="mb-8">Bijli Unit Tracker in 40 seconds</SectionTitle>
-            <div className="aspect-video w-full max-w-[960px] overflow-hidden rounded-2xl border border-slate-200 bg-black">
+            <div className="aspect-video w-full max-w-[960px] overflow-hidden rounded-2xl border border-brand-sand bg-black">
               <iframe
                 className="h-full w-full"
                 src={`https://www.youtube-nocookie.com/embed/${YOUTUBE_VIDEO_ID}`}
@@ -116,14 +116,14 @@ export default function BijliUnitTrackerPage() {
         </section>
       ) : null}
 
-      <section className="border-t border-slate-200">
+      <section className="border-t border-brand-sand">
         <Container className="py-16 md:py-20">
           <Eyebrow>What it does</Eyebrow>
           <SectionTitle className="mb-10">Everything to keep your units in check</SectionTitle>
           <div className="grid gap-6 md:grid-cols-3">
             {features.map((f) => (
               <Card key={f.title}>
-                <h3 className="font-heading text-xl font-bold text-brand-indigo">{f.title}</h3>
+                <h3 className="font-heading text-xl font-semibold text-brand-indigo">{f.title}</h3>
                 <p className="leading-relaxed text-slate-600">{f.text}</p>
               </Card>
             ))}
@@ -136,7 +136,7 @@ export default function BijliUnitTrackerPage() {
         </Container>
       </section>
 
-      <section className="border-t border-slate-200 bg-brand-mist">
+      <section className="border-t border-brand-sand bg-brand-mist">
         <Container className="py-16 md:py-20">
           <Eyebrow>Privacy</Eyebrow>
           <SectionTitle className="mb-8">Your meters stay on your phone</SectionTitle>

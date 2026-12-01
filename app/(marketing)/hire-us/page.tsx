@@ -107,7 +107,7 @@ export default function HireUsPage() {
             {models.map((m) => (
               <Card key={m.title} highlight={m.highlight}>
                 <div className="flex items-center justify-between gap-2">
-                  <h3 className="font-heading text-2xl font-bold text-brand-indigo">{m.title}</h3>
+                  <h3 className="font-heading text-2xl font-semibold text-brand-indigo">{m.title}</h3>
                   {m.highlight && <Badge>Most chosen</Badge>}
                 </div>
                 <p className="text-sm font-medium text-slate-600">{m.best}</p>
@@ -148,7 +148,7 @@ export default function HireUsPage() {
                 { title: "Weekly update", text: "What shipped, what is next, any risk. Short enough to forward to your client." },
                 { title: "Clean handover", text: "Docs, credentials list and a walkthrough call, so your team can carry on without us." },
               ].map((f) => (
-                <div key={f.title} className="rounded-2xl border border-slate-200 bg-white p-6">
+                <div key={f.title} className="rounded-2xl border border-brand-sand bg-white p-6">
                   <p className="mb-2 font-semibold text-brand-indigo">{f.title}</p>
                   <p className="leading-relaxed text-slate-600">{f.text}</p>
                 </div>

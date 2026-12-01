@@ -66,7 +66,7 @@ export default function StampWalletPage() {
       >
         <div className="mb-6 flex items-center gap-4">
           <Image src={`${IMG}/icon-192.png`} alt="StampWallet app icon" width={72} height={72} className="rounded-2xl" />
-          <span className="font-heading text-2xl font-bold">StampWallet</span>
+          <span className="font-heading text-2xl font-semibold">StampWallet</span>
         </div>
         <p className="mb-8 max-w-[560px] text-lg leading-relaxed text-slate-200">
           Coffee cards, salon cards, car wash cards. Keep them all in one place on your phone.
@@ -91,7 +91,7 @@ export default function StampWalletPage() {
                 alt={s.alt}
                 width={540}
                 height={960}
-                className="h-auto w-full rounded-2xl border border-slate-200 shadow-sm"
+                className="h-auto w-full rounded-2xl border border-brand-sand shadow-sm"
               />
             ))}
           </div>
@@ -99,11 +99,11 @@ export default function StampWalletPage() {
       </section>
 
       {YOUTUBE_VIDEO_ID ? (
-        <section className="border-t border-slate-200 bg-brand-mist">
+        <section className="border-t border-brand-sand bg-brand-mist">
           <Container className="py-16 md:py-20">
             <Eyebrow>Watch</Eyebrow>
             <SectionTitle className="mb-8">StampWallet in 40 seconds</SectionTitle>
-            <div className="aspect-video w-full max-w-[960px] overflow-hidden rounded-2xl border border-slate-200 bg-black">
+            <div className="aspect-video w-full max-w-[960px] overflow-hidden rounded-2xl border border-brand-sand bg-black">
               <iframe
                 className="h-full w-full"
                 src={`https://www.youtube-nocookie.com/embed/${YOUTUBE_VIDEO_ID}`}
@@ -117,14 +117,14 @@ export default function StampWalletPage() {
         </section>
       ) : null}
 
-      <section className="border-t border-slate-200">
+      <section className="border-t border-brand-sand">
         <Container className="py-16 md:py-20">
           <Eyebrow>What it does</Eyebrow>
           <SectionTitle className="mb-10">Everything for your stamp cards</SectionTitle>
           <div className="grid gap-6 md:grid-cols-3">
             {features.map((f) => (
               <Card key={f.title}>
-                <h3 className="font-heading text-xl font-bold text-brand-indigo">{f.title}</h3>
+                <h3 className="font-heading text-xl font-semibold text-brand-indigo">{f.title}</h3>
                 <p className="leading-relaxed text-slate-600">{f.text}</p>
               </Card>
             ))}
@@ -132,7 +132,7 @@ export default function StampWalletPage() {
         </Container>
       </section>
 
-      <section className="border-t border-slate-200 bg-brand-mist">
+      <section className="border-t border-brand-sand bg-brand-mist">
         <Container className="py-16 md:py-20">
           <Eyebrow>Privacy</Eyebrow>
           <SectionTitle className="mb-8">Your cards stay on your phone</SectionTitle>

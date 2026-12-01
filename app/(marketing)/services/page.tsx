@@ -65,12 +65,12 @@ export default function ServicesPage() {
                 <Link
                   key={s.slug}
                   href={`/services/${s.slug}/`}
-                  className="group flex flex-col gap-4 rounded-2xl border border-slate-200 bg-white p-7 transition-shadow hover:shadow-md"
+                  className="group flex flex-col gap-4 rounded-2xl border border-brand-sand bg-white p-7 transition-shadow hover:shadow-md"
                 >
                   <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-brand-tint text-brand-purple">
                     <Icon className="h-6 w-6" aria-hidden="true" />
                   </span>
-                  <h3 className="font-heading text-xl font-bold text-brand-indigo">{s.name}</h3>
+                  <h3 className="font-heading text-xl font-semibold text-brand-indigo">{s.name}</h3>
                   <p className="leading-relaxed text-slate-600">{s.short}</p>
                   <span className="mt-auto inline-flex items-center gap-1.5 font-semibold text-brand-purple group-hover:text-brand-purple-dark">
                     Explore <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -90,7 +90,7 @@ export default function ServicesPage() {
           </p>
           <div className="flex flex-wrap gap-2.5">
             {industries.map((i) => (
-              <span key={i} className="rounded-full border border-slate-300 bg-white px-4 py-2 text-[15px] text-slate-700">
+              <span key={i} className="rounded-full border border-brand-sand bg-white px-4 py-2 text-[15px] text-slate-700">
                 {i}
               </span>
             ))}

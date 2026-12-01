@@ -77,7 +77,7 @@ export function ContactForm() {
         <div className="flex h-14 w-14 items-center justify-center rounded-full bg-brand-tint">
           <Check className="h-7 w-7 text-brand-purple" aria-hidden="true" />
         </div>
-        <h2 className="font-heading text-[28px] font-bold text-brand-indigo">
+        <h2 className="font-heading text-[28px] font-semibold text-brand-indigo">
           {status === "sent" ? "Message received" : "Almost there"}
         </h2>
         <p className="max-w-[420px] leading-relaxed text-slate-600">
@@ -121,7 +121,7 @@ export function ContactForm() {
           {needs.map((n, i) => (
             <label
               key={n.value}
-              className="flex min-h-12 cursor-pointer items-center gap-2.5 rounded-[10px] border border-slate-300 px-3.5 py-3 has-[:checked]:border-brand-purple has-[:checked]:bg-brand-tint"
+              className="flex min-h-12 cursor-pointer items-center gap-2.5 rounded-[10px] border border-brand-sand px-3.5 py-3 has-[:checked]:border-brand-purple has-[:checked]:bg-brand-tint"
             >
               <input type="radio" name="need" value={n.value} defaultChecked={i === 0} className="accent-brand-purple" />
               {n.label}

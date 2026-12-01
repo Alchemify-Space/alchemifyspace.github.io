@@ -116,7 +116,7 @@ export default function StampWalletPrivacyPage() {
     <section>
       <Container className="max-w-[820px] py-16 md:py-20">
         <Eyebrow>StampWallet</Eyebrow>
-        <h1 className="mb-3 font-heading text-4xl md:text-5xl font-bold text-brand-indigo">Privacy Policy</h1>
+        <h1 className="mb-3 font-heading text-4xl md:text-5xl font-semibold text-brand-indigo">Privacy Policy</h1>
         <p className="mb-2 text-slate-600">Effective date: 13 November 2026</p>
         <p className="mb-10 leading-relaxed text-slate-700">
           StampWallet is made by {site.name} ({site.legalName}), Sahiwal, Punjab, Pakistan.{" "}
@@ -125,7 +125,7 @@ export default function StampWalletPrivacyPage() {
         <div className="space-y-9">
           {sections.map((s) => (
             <div key={s.title}>
-              <h2 className="mb-3 font-heading text-2xl font-bold text-brand-indigo">{s.title}</h2>
+              <h2 className="mb-3 font-heading text-2xl font-semibold text-brand-indigo">{s.title}</h2>
               <div className="leading-relaxed text-slate-700">{s.body}</div>
             </div>
           ))}

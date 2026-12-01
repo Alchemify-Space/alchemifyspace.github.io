@@ -10,10 +10,10 @@ import remarkGfm from "remark-gfm";
 const components: Components = {
   // The page hero already holds the one <h1>, so a Markdown "# Title" becomes the article's subtitle.
   h1: ({ children }) => (
-    <h2 className="mb-6 font-heading text-2xl md:text-[32px] leading-tight font-bold text-brand-indigo">{children}</h2>
+    <h2 className="mb-6 font-heading text-2xl md:text-[32px] leading-tight font-semibold text-brand-indigo">{children}</h2>
   ),
   h2: ({ children }) => (
-    <h2 className="mt-12 mb-4 font-heading text-[22px] md:text-[26px] leading-snug font-bold text-brand-indigo">
+    <h2 className="mt-12 mb-4 font-heading text-[22px] md:text-[26px] leading-snug font-semibold text-brand-indigo">
       {children}
     </h2>
   ),
@@ -57,19 +57,19 @@ const components: Components = {
       {children}
     </pre>
   ),
-  hr: () => <hr className="my-10 border-slate-200" />,
+  hr: () => <hr className="my-10 border-brand-sand" />,
   table: ({ children }) => (
-    <div className="my-8 overflow-x-auto rounded-2xl border border-slate-200">
+    <div className="my-8 overflow-x-auto rounded-2xl border border-brand-sand">
       <table className="w-full min-w-[520px] border-collapse text-left text-[15px] md:text-base">{children}</table>
     </div>
   ),
   thead: ({ children }) => <thead className="bg-brand-indigo text-white">{children}</thead>,
   th: ({ children }) => <th className="px-4 py-3 font-heading font-semibold">{children}</th>,
-  tr: ({ children }) => <tr className="border-t border-slate-200 first:border-t-0 even:bg-brand-mist">{children}</tr>,
+  tr: ({ children }) => <tr className="border-t border-brand-sand first:border-t-0 even:bg-brand-mist">{children}</tr>,
   td: ({ children }) => <td className="px-4 py-3 align-top leading-relaxed text-slate-700">{children}</td>,
   img: ({ src, alt, title }) => (
     <figure className="my-10">
-      <div className="overflow-x-auto rounded-2xl border border-slate-200">
+      <div className="overflow-x-auto rounded-2xl border border-brand-sand">
         {/* Plain <img>: these are static SVG diagrams and the site is a static export. */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img

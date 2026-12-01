@@ -21,8 +21,9 @@ export const site = {
   founder: {
     name: "Javeed Ishaq",
     role: "Founder and lead developer",
-    headshot: "/images/team/javeed-headshot.jpg", // face only: avatars, contact card
-    studioPhoto: "/images/team/javeed-studio.jpg", // at the desk: hero and about sections
+    // Real photos only (no AI-generated images). Both are crops of one desk photo.
+    headshot: "/images/team/javeed-face.jpg", // face only: small round avatars (about, contact)
+    deskPhoto: "/images/team/javeed-desk.jpg", // at the desk: home founder section, structured data
   },
   secpCuin: "0357394",
   ntn: "K025400",

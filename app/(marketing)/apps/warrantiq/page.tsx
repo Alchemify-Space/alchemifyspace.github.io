@@ -79,7 +79,7 @@ export default function WarrantIQPage() {
       >
         <div className="mb-6 flex items-center gap-4">
           <Image src={`${IMG}/icon.png`} alt="WarrantIQ app icon" width={72} height={72} className="rounded-2xl" />
-          <span className="font-heading text-2xl font-bold">WarrantIQ</span>
+          <span className="font-heading text-2xl font-semibold">WarrantIQ</span>
         </div>
         <p className="mb-8 max-w-[560px] text-lg leading-relaxed text-slate-200">
           Keep every warranty, receipt and manual in one place. WarrantIQ reminds you before cover ends,
@@ -100,21 +100,21 @@ export default function WarrantIQPage() {
                 alt={s.alt}
                 width={720}
                 height={1496}
-                className="h-auto w-full rounded-2xl border border-slate-200 shadow-sm"
+                className="h-auto w-full rounded-2xl border border-brand-sand shadow-sm"
               />
             ))}
           </div>
         </Container>
       </section>
 
-      <section className="border-t border-slate-200">
+      <section className="border-t border-brand-sand">
         <Container className="py-16 md:py-20">
           <Eyebrow>What it does</Eyebrow>
           <SectionTitle className="mb-10">From receipt to claim</SectionTitle>
           <div className="grid gap-6 md:grid-cols-3">
             {features.map((f) => (
               <Card key={f.title}>
-                <h3 className="font-heading text-xl font-bold text-brand-indigo">{f.title}</h3>
+                <h3 className="font-heading text-xl font-semibold text-brand-indigo">{f.title}</h3>
                 <p className="leading-relaxed text-slate-600">{f.text}</p>
               </Card>
             ))}
@@ -122,17 +122,17 @@ export default function WarrantIQPage() {
         </Container>
       </section>
 
-      <section className="border-t border-slate-200 bg-brand-mist">
+      <section className="border-t border-brand-sand bg-brand-mist">
         <Container className="py-16 md:py-20">
           <Eyebrow>Free and Premium</Eyebrow>
           <SectionTitle className="mb-10">Start free. Upgrade when you need more.</SectionTitle>
           <div className="grid gap-6 md:grid-cols-2">
             <Card>
-              <h3 className="font-heading text-xl font-bold text-brand-indigo">Free</h3>
+              <h3 className="font-heading text-xl font-semibold text-brand-indigo">Free</h3>
               <CheckList items={freePlan} />
             </Card>
             <Card>
-              <h3 className="font-heading text-xl font-bold text-brand-indigo">Premium</h3>
+              <h3 className="font-heading text-xl font-semibold text-brand-indigo">Premium</h3>
               <CheckList items={premiumPlan} />
             </Card>
           </div>
@@ -147,7 +147,7 @@ export default function WarrantIQPage() {
         </Container>
       </section>
 
-      <section className="border-t border-slate-200">
+      <section className="border-t border-brand-sand">
         <Container className="py-16 md:py-20">
           <Eyebrow>Privacy</Eyebrow>
           <SectionTitle className="mb-8">Private by design</SectionTitle>
